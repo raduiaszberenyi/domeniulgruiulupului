@@ -1,0 +1,945 @@
+
+:root {
+  --forest: #18211c;
+  --forest-soft: #202a24;
+  --gold: #b69a6a;
+  --gold-soft: #d4c4a6;
+  --cream: #e7dfd0;
+  --white: #f8f5ef;
+  --text: #1a1a1a;
+  --muted: #66675e;
+  --border: rgba(182, 154, 106, 0.28);
+  --page-width: 1320px;
+
+  /* MOTIV TRADITIONAL - BRODERIE GEOMETRICA */
+
+  --traditional-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23aab7af' stroke-width='5' stroke-linejoin='miter' shape-rendering='crispEdges'%3E%3Cpath d='M60 0 H66 V6 H72 V12 H78 V18 H84 V24 H90 V30 H96 V36 H102 V42 H108 V48 H114 V54 H120 M60 0 H54 V6 H48 V12 H42 V18 H36 V24 H30 V30 H24 V36 H18 V42 H12 V48 H6 V54 H0 M0 66 H6 V72 H12 V78 H18 V84 H24 V90 H30 V96 H36 V102 H42 V108 H48 V114 H54 V120 H60 M120 66 H114 V72 H108 V78 H102 V84 H96 V90 H90 V96 H84 V102 H78 V108 H72 V114 H66 V120 H60'/%3E%3C/g%3E%3Cg fill='%23b7a27d' shape-rendering='crispEdges'%3E%3Cpath d='M54 24 H66 V36 H78 V42 H84 V54 H96 V66 H84 V78 H78 V84 H66 V96 H54 V84 H42 V78 H36 V66 H24 V54 H36 V42 H42 V36 H54 Z'/%3E%3Cpath d='M0 0 H24 V6 H12 V12 H6 V24 H0 Z M120 0 H96 V6 H108 V12 H114 V24 H120 Z M0 120 H24 V114 H12 V108 H6 V96 H0 Z M120 120 H96 V114 H108 V108 H114 V96 H120 Z'/%3E%3C/g%3E%3Cg fill='%2318211c' shape-rendering='crispEdges'%3E%3Cpath d='M54 36 H66 V48 H72 V54 H84 V66 H72 V72 H66 V84 H54 V72 H48 V66 H36 V54 H48 V48 H54 Z'/%3E%3C/g%3E%3Cg fill='%23e6ddd0' shape-rendering='crispEdges'%3E%3Crect x='54' y='54' width='12' height='12'/%3E%3Crect x='54' y='42' width='12' height='6'/%3E%3Crect x='54' y='72' width='12' height='6'/%3E%3Crect x='42' y='54' width='6' height='12'/%3E%3Crect x='72' y='54' width='6' height='12'/%3E%3Crect x='18' y='18' width='6' height='6'/%3E%3Crect x='96' y='18' width='6' height='6'/%3E%3Crect x='18' y='96' width='6' height='6'/%3E%3Crect x='96' y='96' width='6' height='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ========================
+   RESET GENERAL
+======================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading), Georgia, serif;
+  font-weight: 500;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+/* ========================
+   HERO
+======================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  padding: 0 0 45px;
+  overflow: hidden;
+  color: var(--white);
+
+  background:
+    radial-gradient(
+      circle at top,
+      rgba(182, 154, 106, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #111814 0%,
+      var(--forest) 100%
+    );
+}
+
+/* ========================
+   HEADER
+======================== */
+
+.topbar {
+  position: relative;
+  z-index: 30;
+  width: min(var(--page-width), calc(100% - 32px));
+  margin: 0 auto;
+  padding: 10px 24px;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 22px;
+
+  background: var(--forest);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 22px 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.brand-logo {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.brand-logo:hover {
+  transform: scale(1.05);
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.navigation a {
+  position: relative;
+  font-size: 15px;
+  color: rgba(248, 245, 239, 0.92);
+  transition: color 0.25s ease;
+}
+
+.navigation a:hover {
+  color: var(--gold-soft);
+}
+
+.navigation a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+
+.navigation a:hover::after {
+  width: 100%;
+}
+
+.booking-button {
+  justify-self: end;
+  padding: 13px 22px;
+  border: 1px solid var(--gold);
+  color: var(--white);
+  font-size: 14px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.booking-button:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.menu-toggle,
+.mobile-booking {
+  display: none;
+}
+
+/* ========================
+   COMPOZITIE HERO
+======================== */
+
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+  width: min(var(--page-width), calc(100% - 32px));
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+
+  text-align: center;
+  padding: 35px 0 20px;
+}
+
+/* ========================
+   ORNAMENTE MARAMURESENE
+======================== */
+
+.hero-shell::before,
+.hero-shell::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+
+  top: clamp(165px, 18vw, 250px);
+
+  width: clamp(
+    54px,
+    calc((100% - 620px) / 2),
+    105px
+  );
+
+  height: min(68%, 760px);
+
+  background-image: var(--traditional-pattern);
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: 100% auto;
+
+  opacity: 0.18;
+  pointer-events: none;
+
+  filter:
+    drop-shadow(
+      0 0 8px rgba(182, 154, 106, 0.1)
+    )
+    drop-shadow(
+      0 0 18px rgba(170, 183, 175, 0.06)
+    );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 72%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 72%,
+    transparent 100%
+  );
+}
+
+/* ORNAMENT STANGA */
+
+.hero-shell::before {
+  left: max(0px, calc(50% - 470px));
+}
+
+/* ORNAMENT DREAPTA */
+
+.hero-shell::after {
+  right: max(0px, calc(50% - 470px));
+  transform: scaleX(-1);
+}
+
+/* ========================
+   TITLU PRINCIPAL
+======================== */
+
+.hero-text {
+  position: relative;
+  z-index: 5;
+}
+
+.hero-text-top {
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 15px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: block;
+  color: var(--gold-soft);
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.gold-line {
+  width: 60px;
+  height: 1px;
+  margin: 20px auto;
+  background: var(--gold);
+}
+
+.gold-line-dark {
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-family: "Times New Roman", Georgia, serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* GRI MINERAL + GLASS OUTLINE + SHADOW */
+
+.hero-domain,
+.hero-name {
+  display: block;
+
+  color: #b4c1b9;
+  background: none;
+  -webkit-text-fill-color: #b4c1b9;
+
+  -webkit-text-stroke:
+    0.7px rgba(255, 255, 255, 0.38);
+
+  filter:
+    drop-shadow(
+      0 2px 1px rgba(0, 0, 0, 0.85)
+    )
+    drop-shadow(
+      0 5px 5px rgba(0, 0, 0, 0.65)
+    )
+    drop-shadow(
+      0 12px 14px rgba(0, 0, 0, 0.45)
+    )
+    drop-shadow(
+      0 22px 28px rgba(0, 0, 0, 0.25)
+    );
+}
+
+.hero-domain {
+  font-size: clamp(1.8rem, 3.2vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+  padding-left: 0.2em;
+}
+
+.hero-name {
+  font-size: clamp(3.2rem, 7.4vw, 7.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  padding: 0 5px 8px;
+}
+
+/* ========================
+   FEREASTRA VIDEO
+======================== */
+
+.hero-portrait {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+
+  width: min(100%, 600px);
+  aspect-ratio: 4 / 5.2;
+
+  border-radius: 300px 300px 26px 26px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+
+  margin: -75px 0 0;
+
+  background: var(--forest-soft);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.28),
+    0 0 0 10px rgba(255, 255, 255, 0.025);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-portrait-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    rgba(10, 15, 11, 0.45) 0%,
+    rgba(10, 15, 11, 0.08) 30%,
+    transparent 60%,
+    rgba(10, 15, 11, 0.32) 100%
+  );
+}
+
+/* ========================
+   CONTROL VIDEO
+======================== */
+
+.video-control {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+
+  color: var(--white);
+  background: rgba(24, 33, 28, 0.55);
+  backdrop-filter: blur(6px);
+
+  font-size: 15px;
+}
+
+/* ========================
+   TEXT SUB VIDEO
+======================== */
+
+.hero-text-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding-top: 30px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-heading), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.45rem, 2.2vw, 2.25rem);
+  color: var(--cream);
+}
+
+.discover-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 58px;
+  padding: 16px 28px;
+
+  border: 1px solid var(--gold);
+  color: var(--white);
+
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.discover-button:hover {
+  background: var(--gold);
+  color: var(--forest);
+  transform: translateY(-2px);
+}
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-soft);
+}
+
+.scroll-indicator span {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 36px;
+  background: var(--gold);
+  animation: scrollPulse 2s infinite;
+}
+
+/* ========================
+   SECTIUNI GENERALE
+======================== */
+
+.intro-section,
+.preview-section,
+.gallery-section,
+.contact-section {
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.section-label {
+  display: block;
+  color: #8a714b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.intro-section h2,
+.preview-section h2,
+.gallery-section h2,
+.contact-section h2 {
+  font-size: clamp(2.2rem, 4vw, 4.3rem);
+  line-height: 1.08;
+  margin-bottom: 24px;
+}
+
+.intro-section {
+  background: var(--cream);
+}
+
+.intro-section p,
+.section-text,
+.contact-section p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* ========================
+   CAMERE
+======================== */
+
+.preview-section {
+  background: var(--white);
+}
+
+.rooms-grid {
+  max-width: 1280px;
+  margin: 48px auto 0;
+
+  display: grid;
+  grid-template-columns: repeat(
+    3,
+    minmax(0, 1fr)
+  );
+
+  gap: 24px;
+}
+
+.room-card {
+  display: block;
+  min-width: 0;
+}
+
+.room-image {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+  border-radius: 20px;
+  background: #d7d2c8;
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.08);
+}
+
+.room-image img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.room-image:hover img {
+  transform: scale(1.04);
+}
+
+/* ========================
+   GALERIE
+======================== */
+
+.gallery-section {
+  background: #f3eee4;
+}
+
+/* ========================
+   CONTACT
+======================== */
+
+.contact-section {
+  background: var(--forest);
+  color: var(--white);
+}
+
+.contact-section .section-label {
+  color: var(--gold-soft);
+  margin-bottom: 20px;
+}
+
+.contact-section p {
+  color: rgba(248, 245, 239, 0.8);
+}
+
+/* ========================
+   FOOTER
+======================== */
+
+.footer {
+  padding: 22px 18px;
+  background: #101612;
+  color: rgba(248, 245, 239, 0.68);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* ========================
+   TABLETA
+======================== */
+
+@media (max-width: 1024px) {
+  .topbar {
+    padding: 10px 18px;
+  }
+
+  .brand-logo {
+    width: 68px;
+    height: 68px;
+  }
+
+  .navigation {
+    gap: 22px;
+  }
+
+  .navigation a {
+    font-size: 14px;
+  }
+}
+
+/* ========================
+   MENIU MOBIL
+======================== */
+
+@media (max-width: 860px) {
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .booking-button {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .menu-toggle span {
+    width: 24px;
+    height: 1.5px;
+    background: var(--white);
+
+    transition:
+      transform 0.25s ease,
+      opacity 0.25s ease;
+  }
+
+  .menu-toggle.active span:nth-child(1) {
+    transform:
+      translateY(6.5px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle.active span:nth-child(3) {
+    transform:
+      translateY(-6.5px) rotate(-45deg);
+  }
+
+  .navigation {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    background: var(--forest);
+    border: 1px solid var(--border);
+    border-top: 0;
+
+    padding: 12px 18px 20px;
+    border-radius: 0 0 18px 18px;
+
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+  }
+
+  .navigation.open {
+    display: flex;
+  }
+
+  .navigation a {
+    padding: 15px 0;
+    border-bottom:
+      1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .navigation a::after {
+    display: none;
+  }
+
+  .navigation .mobile-booking {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    border: 1px solid var(--gold);
+    color: var(--white);
+  }
+}
+
+/* ========================
+   TELEFON MOBIL
+======================== */
+
+@media (max-width: 768px) {
+  .topbar {
+    width: calc(100% - 18px);
+    padding: 9px 14px;
+  }
+
+  .brand-logo {
+    width: 62px;
+    height: 62px;
+  }
+
+  .hero-shell {
+    width: calc(100% - 30px);
+    padding: 30px 0 20px;
+  }
+
+  /* BRODERIE ADAPTATA PENTRU MOBIL */
+
+  .hero-shell::before,
+  .hero-shell::after {
+    top: 125px;
+    width: 24px;
+    height: 58%;
+    opacity: 0.14;
+    background-size: 24px auto;
+  }
+
+  .hero-shell::before {
+    left: 0;
+  }
+
+  .hero-shell::after {
+    right: 0;
+  }
+
+  .hero-text-top {
+    padding: 0;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  .gold-line {
+    margin: 18px auto;
+  }
+
+  .hero-domain {
+    font-size: clamp(1rem, 4.8vw, 1.8rem);
+    letter-spacing: 0.22em;
+    margin-bottom: 8px;
+  }
+
+  .hero-name {
+    font-size: clamp(1.8rem, 8.5vw, 4rem);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    padding: 0 2px 6px;
+  }
+
+  .hero-domain,
+  .hero-name {
+    -webkit-text-stroke:
+      0.45px rgba(255, 255, 255, 0.45);
+
+    filter:
+      drop-shadow(
+        0 2px 1px rgba(0, 0, 0, 0.85)
+      )
+      drop-shadow(
+        0 5px 5px rgba(0, 0, 0, 0.65)
+      )
+      drop-shadow(
+        0 10px 12px rgba(0, 0, 0, 0.4)
+      );
+  }
+
+  .hero-portrait {
+    width: min(calc(100% - 38px), 400px);
+    aspect-ratio: 4 / 5.2;
+
+    border-radius:
+      50% 50% 22px 22px /
+      36% 36% 22px 22px;
+
+    margin-top: -30px;
+    margin-bottom: 0;
+  }
+
+  .hero-text-bottom {
+    padding-top: 25px;
+    gap: 23px;
+  }
+
+  .hero-subtitle {
+    max-width: 340px;
+
+    font-size: clamp(
+      1.3rem,
+      5.8vw,
+      1.85rem
+    );
+
+    line-height: 1.3;
+    padding: 0 8px;
+  }
+
+  .discover-button {
+    width: 100%;
+    max-width: 300px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 15px 20px;
+  }
+
+  .intro-section,
+  .preview-section,
+  .gallery-section,
+  .contact-section {
+    padding: 76px 18px;
+  }
+
+  .intro-section p,
+  .section-text,
+  .contact-section p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .rooms-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    overflow-x: auto;
+
+    gap: 16px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
+  .room-card {
+    scroll-snap-align: start;
+  }
+}
+
+/* ========================
+   ACCESIBILITATE
+======================== */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================
+   ANIMATII
+======================== */
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
