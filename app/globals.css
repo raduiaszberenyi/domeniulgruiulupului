@@ -109,24 +109,43 @@ p {
   border-radius: 0 0 22px 22px;
 }
 
+/* ========================
+   LOGO CREM IN RELIEF
+======================== */
+
 .brand {
   display: flex;
   align-items: center;
   justify-self: start;
+  flex-shrink: 0;
 }
 
 .brand-logo {
   display: block;
-  width: 76px;
+
+  width: 110px;
   height: 76px;
+
   object-fit: contain;
-  border-radius: 50%;
+  object-position: left center;
+
+  border-radius: 0;
+  background: transparent;
+
+  filter: drop-shadow(
+    0 3px 5px rgba(0, 0, 0, 0.35)
+  );
+
   transition: transform 0.3s ease;
 }
 
 .brand-logo:hover {
   transform: scale(1.05);
 }
+
+/* ========================
+   NAVIGATIE
+======================== */
 
 .navigation {
   display: flex;
@@ -167,6 +186,7 @@ p {
   border: 1px solid var(--gold);
   color: var(--white);
   font-size: 14px;
+
   transition:
     background 0.25s ease,
     color 0.25s ease;
@@ -254,13 +274,9 @@ p {
   );
 }
 
-/* ORNAMENT STANGA */
-
 .hero-shell::before {
   left: max(0px, calc(50% - 470px));
 }
-
-/* ORNAMENT DREAPTA */
 
 .hero-shell::after {
   right: max(0px, calc(50% - 470px));
@@ -641,7 +657,7 @@ p {
   }
 
   .brand-logo {
-    width: 68px;
+    width: 100px;
     height: 68px;
   }
 
@@ -765,9 +781,19 @@ p {
     padding: 9px 14px;
   }
 
+  /* LOGO CREM PE MOBIL */
+
   .brand-logo {
-    width: 62px;
+    width: 90px;
     height: 62px;
+
+    object-fit: contain;
+    object-position: left center;
+    border-radius: 0;
+
+    filter: drop-shadow(
+      0 2px 4px rgba(0, 0, 0, 0.3)
+    );
   }
 
   .hero-shell {
@@ -775,7 +801,7 @@ p {
     padding: 30px 0 20px;
   }
 
-  /* BRODERIE ADAPTATA PENTRU MOBIL */
+  /* ORNAMENTE PE MOBIL */
 
   .hero-shell::before,
   .hero-shell::after {
