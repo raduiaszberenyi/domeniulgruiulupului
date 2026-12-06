@@ -7,11 +7,121 @@ import Link from "next/link";
 
 const roomImages = [1, 2, 3, 4];
 
+type Language = "ro" | "en";
+
+const translations = {
+  ro: {
+    about: "Despre",
+    rooms: "Camere",
+    gallery: "Galerie",
+    photoGallery: "Galerie foto",
+    videoGallery: "Galerie video",
+    contact: "Contact",
+    book: "Rezervă",
+    location: "MARAMUREȘ · ROMÂNIA",
+    subtitle: "Acolo unde tradiția întâlnește eleganța.",
+    discover: "Descoperă experiența",
+    introLabel: "O EVADARE DIN COTIDIAN",
+    introTitle: "Redescoperă bucuria lucrurilor simple.",
+
+    paragraphs: [
+      "În Maramureș există încă locuri unde timpul are infinită răbdare. Și unde găsești liniște. Un anume tip de liniște — liniștea naturală a dealurilor, presărată cu tril de păsări și foșnet de frunze, în seri care se prelungesc mult după ora obișnuită de culcare.",
+
+      "Domeniul Gruiul Lupului se află în Bocicoiel, în Maramureșul Istoric, într-un colț de lume în care nimeni nu se grăbește nicăieri. Nu promitem că veți auzi lupi noaptea — deși, dacă se întâmplă, ar fi probabil cel mai autentic sunet de fundal posibil.",
+
+      "În inima domeniului se află o casă cu o poveste de peste o sută de ani. Am ales să o restaurăm cu grijă și respect pentru ceea ce a fost odinioară, cu ajutorul meșterilor populari din zonă, oameni care cunosc rostul lemnului și duc mai departe meșteșugurile moștenite din generație în generație. Nu ne-am dorit să îi ștergem urmele timpului, ci să le păstrăm farmecul, aducând firesc alături de ele confortul zilelor noastre. Pentru că unele lucruri devin mai frumoase tocmai prin anii pe care îi poartă.",
+
+      "Ce am vrut, de fapt, să construim aici a fost o oază a simplității — un loc în care oamenii să poată veni împreună, să coexiste armonios, să stea la masă în tihnă, să gătească afară și să adoarmă într-o liniște pe care orașele au uitat-o de mult.",
+
+      "Gruiul Lupului este exact ceea ce ar trebui să fie orice loc bun de plecat din oraș: multă natură, suficient spațiu și liniștea aceea rară în care simți că nu trebuie să faci nimic în mod special ca să îți fie bine.",
+    ],
+
+    roomsLabel: "CONFORT ȘI RAFINAMENT",
+    roomsTitle: "Camerele noastre",
+    room: "Camera",
+    explore: "Explorează",
+    welcome: "TE AȘTEPTĂM",
+    country: "Maramureș, România",
+    contactInfo:
+      "Informațiile pentru rezervări și contact vor fi adăugate aici.",
+    rights: "Toate drepturile rezervate.",
+    backTop: "Înapoi sus",
+    scrollDown: "Derulează în jos",
+    openMenu: "Deschide meniul",
+    closeMenu: "Închide meniul",
+    mainNavigation: "Navigare principală",
+    secondaryNavigation: "Navigare secundară",
+    language: "Selectează limba",
+  },
+
+  en: {
+    about: "About",
+    rooms: "Rooms",
+    gallery: "Gallery",
+    photoGallery: "Photo gallery",
+    videoGallery: "Video gallery",
+    contact: "Contact",
+    book: "Book now",
+    location: "MARAMUREȘ · ROMANIA",
+    subtitle: "Where tradition meets elegance.",
+    discover: "Discover the experience",
+    introLabel: "AN ESCAPE FROM EVERYDAY LIFE",
+    introTitle: "Rediscover the joy of simple things.",
+
+    paragraphs: [
+      "In Maramureș, there are still places where time has infinite patience. Places where you can find peace. A particular kind of peace — the natural tranquillity of the hills, accompanied by birdsong and rustling leaves, on evenings that linger long beyond your usual bedtime.",
+
+      "Domeniul Gruiul Lupului is nestled in Bocicoiel, in historic Maramureș, in a corner of the world where nobody is in a hurry. We cannot promise that you will hear wolves at night — although, if you do, it might just be the most authentic soundtrack imaginable.",
+
+      "At the heart of the estate stands a house with a story spanning more than a hundred years. We chose to restore it with care and respect for its past, with the help of local craftsmen who understand the nature of wood and carry forward traditions passed down through generations. Rather than erase the traces of time, we wanted to preserve their charm while naturally introducing the comforts of modern life. Because some things become more beautiful with the passing of time.",
+
+      "What we truly wanted to create here was an oasis of simplicity — a place where people could come together, live in harmony, enjoy unhurried meals, cook outdoors and fall asleep in a silence that cities have long forgotten.",
+
+      "Gruiul Lupului is everything a good escape from the city should be: abundant nature, plenty of space and that rare sense of peace in which you realise that you do not need to do anything special to feel good.",
+    ],
+
+    roomsLabel: "COMFORT AND REFINEMENT",
+    roomsTitle: "Our rooms",
+    room: "Room",
+    explore: "Explore",
+    welcome: "WE LOOK FORWARD TO WELCOMING YOU",
+    country: "Maramureș, Romania",
+    contactInfo:
+      "Booking and contact information will be added here.",
+    rights: "All rights reserved.",
+    backTop: "Back to top",
+    scrollDown: "Scroll down",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    mainNavigation: "Main navigation",
+    secondaryNavigation: "Secondary navigation",
+    language: "Select language",
+  },
+};
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
 
+  /* LIMBA IMPLICITA ESTE INTOTDEAUNA ROMANA */
+
+  const [language, setLanguage] = useState<Language>("ro");
+
   const galleryRef = useRef<HTMLDivElement>(null);
+
+  const t = translations[language];
+
+  function changeLanguage(newLanguage: Language) {
+    setLanguage(newLanguage);
+  }
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+
+    return () => {
+      document.documentElement.lang = "ro";
+    };
+  }, [language]);
 
   function closeMenus() {
     setMenuOpen(false);
@@ -48,8 +158,15 @@ export default function Home() {
       }
     }
 
-    document.addEventListener("pointerdown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    document.addEventListener(
+      "keydown",
+      handleEscape
+    );
 
     return () => {
       document.removeEventListener(
@@ -65,35 +182,25 @@ export default function Home() {
   }, []);
 
   return (
-    <main>
+    <main lang={language}>
       <style>{`
 
-        /* ==========================
-           LOGO FIX - PNG TRANSPARENT
-        ========================== */
+        /* LOGO FIX SI TRANSPARENT */
 
         .fixed-brand {
           position: fixed;
           top: 8px;
-          left: max(
-            24px,
-            calc((100% - 1320px) / 2 + 20px)
-          );
-
+          left: max(24px, calc((100% - 1320px) / 2 + 20px));
           z-index: 1000;
-
           display: flex;
           align-items: center;
           justify-content: center;
-
           width: 144px;
           height: 100px;
           padding: 6px;
-
           background: transparent;
           border: none;
           box-shadow: none;
-
           text-decoration: none;
           cursor: pointer;
         }
@@ -102,12 +209,10 @@ export default function Home() {
           width: 132px;
           height: 94px;
           object-fit: contain;
-
           background: transparent;
           border: none;
           box-shadow: none;
           filter: none;
-
           transform: none;
           animation: none;
         }
@@ -127,8 +232,6 @@ export default function Home() {
           outline-offset: 3px;
         }
 
-        /* SPATIU REZERVAT LOGOULUI */
-
         #acasa .brand-placeholder {
           display: block;
           width: 144px;
@@ -136,7 +239,80 @@ export default function Home() {
           pointer-events: none;
         }
 
-        /* HERO PANORAMIC - BLUR SUBTIL */
+        /* HEADER - SELECTOR LIMBA */
+
+        #acasa .header-actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          justify-self: end;
+          gap: 20px;
+        }
+
+        #acasa .language-switcher {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          flex-shrink: 0;
+          background: transparent;
+          white-space: nowrap;
+        }
+
+        #acasa .language-icon {
+          display: block;
+          width: 19px;
+          height: 19px;
+          margin-right: 3px;
+          color: #d4c4a6;
+          flex-shrink: 0;
+        }
+
+        #acasa .language-button {
+          appearance: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 36px;
+          padding: 4px 2px;
+          border: none;
+          background: transparent;
+          box-shadow: none;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: 400;
+          letter-spacing: 0.6px;
+          color: rgba(231,223,208,0.65);
+          cursor: pointer;
+          transition: color 0.25s ease;
+        }
+
+        #acasa .language-button[aria-pressed="true"] {
+          color: #FBE5BF;
+          font-weight: 700;
+        }
+
+        #acasa .language-button:hover {
+          color: #FBE5BF;
+        }
+
+        #acasa .language-button:focus-visible {
+          outline: 1px solid #FBE5BF;
+          outline-offset: 3px;
+        }
+
+        #acasa .language-separator {
+          color: #b69a6a;
+          font-size: 13px;
+          user-select: none;
+        }
+
+        #acasa .header-actions .booking-button {
+          flex-shrink: 0;
+          white-space: nowrap;
+        }
+
+        /* HERO PANORAMIC */
 
         #acasa.hero {
           position: relative;
@@ -164,17 +340,16 @@ export default function Home() {
           background-image:
             linear-gradient(
               180deg,
-              rgba(17, 24, 20, 0.35) 0%,
-              rgba(17, 24, 20, 0.22) 35%,
-              rgba(17, 24, 20, 0.28) 65%,
-              rgba(17, 24, 20, 0.55) 100%
+              rgba(17,24,20,0.35) 0%,
+              rgba(17,24,20,0.22) 35%,
+              rgba(17,24,20,0.28) 65%,
+              rgba(17,24,20,0.55) 100%
             ),
             url("/images/exterior/maramures.png");
 
           background-size: cover;
           background-position: center center;
           background-repeat: no-repeat;
-
           filter: blur(1px);
         }
 
@@ -214,18 +389,16 @@ export default function Home() {
 
         #acasa .hero-subtitle {
           text-shadow:
-            0 2px 6px rgba(0, 0, 0, 0.6),
-            0 6px 20px rgba(0, 0, 0, 0.4);
+            0 2px 6px rgba(0,0,0,0.6),
+            0 6px 20px rgba(0,0,0,0.4);
         }
 
         /* BUTON ORIGINAL */
 
         #acasa .discover-button {
-          background: rgba(24, 33, 28, 0.25);
-
+          background: rgba(24,33,28,0.25);
           backdrop-filter: blur(5px);
           -webkit-backdrop-filter: blur(5px);
-
           border-width: 1px;
           border-radius: 0;
         }
@@ -235,16 +408,15 @@ export default function Home() {
           color: var(--forest);
         }
 
-        /* MARAMURES - ROMANIA - BOCICOEL */
+        /* LOCALIZARE */
 
         #acasa .eyebrow {
           color: #000000;
           font-size: 24px;
           font-weight: 700;
-
           text-shadow:
-            0 1px 2px rgba(0, 0, 0, 0.22),
-            0 3px 6px rgba(0, 0, 0, 0.12);
+            0 1px 2px rgba(0,0,0,0.22),
+            0 3px 6px rgba(0,0,0,0.12);
         }
 
         #acasa .hero-location {
@@ -255,21 +427,16 @@ export default function Home() {
           letter-spacing: 5px;
           color: #000000;
           text-transform: uppercase;
-
           text-shadow:
-            0 1px 2px rgba(0, 0, 0, 0.22),
-            0 3px 6px rgba(0, 0, 0, 0.12);
+            0 1px 2px rgba(0,0,0,0.22),
+            0 3px 6px rgba(0,0,0,0.12);
         }
 
         /* CAMERE */
 
         @media (min-width: 769px) {
           #camere .rooms-grid {
-            grid-template-columns: repeat(
-              4,
-              minmax(0, 1fr)
-            );
-
+            grid-template-columns: repeat(4, minmax(0,1fr));
             gap: 24px;
           }
         }
@@ -282,7 +449,6 @@ export default function Home() {
           text-align: center;
           margin: 22px 0 0;
           letter-spacing: 0.3px;
-
           transition: color 0.3s ease;
         }
 
@@ -329,16 +495,13 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           gap: 8px;
-
           padding: 0;
           border: 0;
           background: transparent;
-
-          color: rgba(248, 245, 239, 0.92);
+          color: rgba(248,245,239,0.92);
           font-family: inherit;
           font-size: 15px;
           cursor: pointer;
-
           transition: color 0.25s ease;
         }
 
@@ -350,10 +513,8 @@ export default function Home() {
         .gallery-chevron {
           width: 7px;
           height: 7px;
-
           border-right: 1px solid currentColor;
           border-bottom: 1px solid currentColor;
-
           transform: translateY(-2px) rotate(45deg);
           transition: transform 0.25s ease;
         }
@@ -368,18 +529,14 @@ export default function Home() {
           top: calc(100% + 20px);
           left: 50%;
           transform: translateX(-50%);
-
           width: 195px;
           padding: 8px;
-
           background: #202a24;
-          border: 1px solid rgba(182, 154, 106, 0.35);
+          border: 1px solid rgba(182,154,106,0.35);
           border-radius: 12px;
-
           box-shadow:
-            0 12px 30px rgba(0, 0, 0, 0.25),
-            0 4px 10px rgba(0, 0, 0, 0.15);
-
+            0 12px 30px rgba(0,0,0,0.25),
+            0 4px 10px rgba(0,0,0,0.15);
           z-index: 100;
           animation: dropdownFade 0.2s ease both;
         }
@@ -392,23 +549,18 @@ export default function Home() {
           display: flex;
           align-items: center;
           gap: 12px;
-
           padding: 14px 12px;
           border-radius: 6px;
-
           font-size: 14px;
           white-space: nowrap;
           text-align: left;
           color: var(--cream);
-
-          transition:
-            color 0.25s ease,
-            background 0.25s ease;
+          transition: color 0.25s ease, background 0.25s ease;
         }
 
         .navigation .gallery-submenu a:hover {
           color: var(--gold-soft);
-          background: rgba(182, 154, 106, 0.1);
+          background: rgba(182,154,106,0.1);
         }
 
         .navigation .gallery-submenu a::after {
@@ -423,12 +575,7 @@ export default function Home() {
         }
 
         .gallery-submenu a + a {
-          border-top: 1px solid rgba(
-            182,
-            154,
-            106,
-            0.12
-          );
+          border-top: 1px solid rgba(182,154,106,0.12);
         }
 
         @keyframes dropdownFade {
@@ -449,13 +596,11 @@ export default function Home() {
           width: 100%;
           max-width: 1320px;
           margin: 0 auto;
-
           display: grid;
           grid-template-columns:
-            minmax(150px, 1fr)
-            minmax(0, 3fr)
-            minmax(150px, 1fr);
-
+            minmax(150px,1fr)
+            minmax(0,3fr)
+            minmax(150px,1fr);
           align-items: center;
           gap: 30px;
         }
@@ -493,15 +638,11 @@ export default function Home() {
         .footer-navigation-links a {
           position: relative;
           display: inline-block;
-
-          color: rgba(231, 223, 208, 0.85);
+          color: rgba(231,223,208,0.85);
           font-size: 14px;
           font-weight: 400;
           letter-spacing: 0.4px;
-
-          transition:
-            color 0.25s ease,
-            transform 0.25s ease;
+          transition: color 0.25s ease, transform 0.25s ease;
         }
 
         .footer-navigation-links a::after {
@@ -548,6 +689,23 @@ export default function Home() {
             height: 88px;
           }
 
+          #acasa .header-actions {
+            gap: 12px;
+          }
+
+          #acasa .language-switcher {
+            gap: 4px;
+          }
+
+          #acasa .language-button {
+            font-size: 12px;
+          }
+
+          #acasa .language-icon {
+            width: 17px;
+            height: 17px;
+          }
+
           .gallery-trigger {
             font-size: 14px;
           }
@@ -561,9 +719,41 @@ export default function Home() {
           }
         }
 
-        /* MENIU SI CONTACT MOBIL */
+        /* MENIU MOBIL */
 
         @media (max-width: 860px) {
+          #acasa .topbar {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-items: center;
+            gap: 12px;
+          }
+
+          #acasa .brand-placeholder {
+            grid-column: 1;
+            grid-row: 1;
+          }
+
+          #acasa .header-actions {
+            grid-column: 2;
+            grid-row: 1;
+            gap: 0;
+          }
+
+          #acasa .header-actions .booking-button {
+            display: none;
+          }
+
+          #acasa .menu-toggle {
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: end;
+          }
+
+          #acasa .language-button {
+            min-height: 44px;
+          }
+
           .gallery-dropdown {
             width: 100%;
           }
@@ -575,29 +765,20 @@ export default function Home() {
             padding: 15px 0;
             font-size: 15px;
             text-align: left;
-
-            border-bottom: 1px solid rgba(
-              255,
-              255,
-              255,
-              0.08
-            );
+            border-bottom: 1px solid rgba(255,255,255,0.08);
           }
 
           .gallery-submenu {
             position: static;
             transform: none;
             width: 100%;
-
             margin-top: 8px;
             margin-bottom: 8px;
             padding: 4px 10px;
-
             background: rgba(182,154,106,0.05);
             border: 0;
             border-left: 1px solid var(--gold);
             border-radius: 0 8px 8px 0;
-
             box-shadow: none;
             animation: none;
           }
@@ -624,22 +805,12 @@ export default function Home() {
             width: 100%;
             max-width: 360px;
             padding: 30px 0 0;
-
-            border-top: 1px solid rgba(
-              182,
-              154,
-              106,
-              0.2
-            );
+            border-top: 1px solid rgba(182,154,106,0.2);
           }
 
           .footer-navigation-links {
             display: grid;
-            grid-template-columns: repeat(
-              2,
-              minmax(0, 1fr)
-            );
-
+            grid-template-columns: repeat(2,minmax(0,1fr));
             width: 100%;
             gap: 18px 28px;
           }
@@ -695,7 +866,7 @@ export default function Home() {
           }
 
           #acasa .hero-name {
-            font-size: clamp(1.7rem, 8.5vw, 4rem);
+            font-size: clamp(1.7rem,8.5vw,4rem);
           }
 
           #acasa .hero-subtitle {
@@ -723,6 +894,7 @@ export default function Home() {
         }
 
         @media (prefers-reduced-motion: reduce) {
+          #acasa .language-button,
           .footer-navigation-links a,
           .footer-navigation-links a::after,
           #camere .room-image img,
@@ -737,13 +909,13 @@ export default function Home() {
 
       `}</style>
 
-      {/* LOGO FIX - TRANSPARENT */}
+      {/* LOGO FIX TRANSPARENT */}
 
       <a
         href="#acasa"
         className="fixed-brand"
-        aria-label="Domeniul Gruiu Lupului - Înapoi sus"
-        title="Înapoi sus"
+        aria-label={`Domeniul Gruiu Lupului - ${t.backTop}`}
+        title={t.backTop}
         onClick={(event) => {
           event.preventDefault();
           scrollToTop();
@@ -762,10 +934,7 @@ export default function Home() {
       {/* HERO */}
 
       <section className="hero" id="acasa">
-        <div
-          className="hero-background"
-          aria-hidden="true"
-        />
+        <div className="hero-background" aria-hidden="true" />
 
         <header className="topbar">
           <span
@@ -773,17 +942,19 @@ export default function Home() {
             aria-hidden="true"
           />
 
+          {/* MENIU PRINCIPAL */}
+
           <nav
             id="navigation"
             className={`navigation ${menuOpen ? "open" : ""}`}
-            aria-label="Navigare principală"
+            aria-label={t.mainNavigation}
           >
             <a href="#despre" onClick={closeMenus}>
-              Despre
+              {t.about}
             </a>
 
             <a href="#camere" onClick={closeMenus}>
-              Camere
+              {t.rooms}
             </a>
 
             <div className="gallery-dropdown" ref={galleryRef}>
@@ -794,7 +965,7 @@ export default function Home() {
                 aria-expanded={galleryOpen}
                 aria-controls="gallery-submenu"
               >
-                Galerie
+                {t.gallery}
 
                 <span
                   className="gallery-chevron"
@@ -827,13 +998,11 @@ export default function Home() {
                       height="18"
                       rx="3"
                     />
-
                     <circle cx="8.5" cy="8.5" r="1.5" />
-
                     <path d="m21 15-5-5L5 21" />
                   </svg>
 
-                  Galerie foto
+                  {t.photoGallery}
                 </Link>
 
                 <Link
@@ -856,17 +1025,16 @@ export default function Home() {
                       height="16"
                       rx="3"
                     />
-
                     <path d="m10 8 6 4-6 4z" />
                   </svg>
 
-                  Galerie video
+                  {t.videoGallery}
                 </Link>
               </div>
             </div>
 
             <a href="#contact" onClick={closeMenus}>
-              Contact
+              {t.contact}
             </a>
 
             <a
@@ -874,17 +1042,78 @@ export default function Home() {
               className="mobile-booking"
               onClick={closeMenus}
             >
-              Rezervă
+              {t.book}
             </a>
           </nav>
 
-          <a
-            href="#contact"
-            className="booking-button"
-            onClick={closeMenus}
-          >
-            Rezervă
-          </a>
+          {/* ICONITA GLOB + EN / RO + REZERVA */}
+
+          <div className="header-actions">
+            <div
+              className="language-switcher"
+              role="group"
+              aria-label={t.language}
+            >
+              <svg
+                className="language-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <ellipse
+                  cx="12"
+                  cy="12"
+                  rx="4.5"
+                  ry="10"
+                />
+              </svg>
+
+              <button
+                type="button"
+                className="language-button"
+                onClick={() => changeLanguage("en")}
+                aria-pressed={language === "en"}
+                aria-label="English"
+                lang="en"
+              >
+                EN
+              </button>
+
+              <span
+                className="language-separator"
+                aria-hidden="true"
+              >
+                /
+              </span>
+
+              <button
+                type="button"
+                className="language-button"
+                onClick={() => changeLanguage("ro")}
+                aria-pressed={language === "ro"}
+                aria-label="Română"
+                lang="ro"
+              >
+                RO
+              </button>
+            </div>
+
+            <a
+              href="#contact"
+              className="booking-button"
+              onClick={closeMenus}
+            >
+              {t.book}
+            </a>
+          </div>
+
+          {/* MENIU TELEFON */}
 
           <button
             type="button"
@@ -893,9 +1122,7 @@ export default function Home() {
               setMenuOpen(!menuOpen);
               setGalleryOpen(false);
             }}
-            aria-label={
-              menuOpen ? "Închide meniul" : "Deschide meniul"
-            }
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={menuOpen}
             aria-controls="navigation"
           >
@@ -905,10 +1132,12 @@ export default function Home() {
           </button>
         </header>
 
+        {/* TITLU PRINCIPAL */}
+
         <div className="hero-shell">
           <div className="hero-text hero-text-top">
             <span className="eyebrow">
-              MARAMUREȘ · ROMÂNIA
+              {t.location}
             </span>
 
             <span className="hero-location">
@@ -917,7 +1146,9 @@ export default function Home() {
 
             <div className="gold-line" />
 
-            <h1>
+            {/* NUMELE RAMANE IN ROMANA */}
+
+            <h1 lang="ro" translate="no">
               <span className="hero-domain">
                 Domeniul
               </span>
@@ -930,17 +1161,17 @@ export default function Home() {
 
           <div className="hero-text hero-text-bottom">
             <p className="hero-subtitle">
-              Acolo unde tradiția întâlnește eleganța.
+              {t.subtitle}
             </p>
 
             <a href="#despre" className="discover-button">
-              Descoperă experiența
+              {t.discover}
             </a>
 
             <a
               href="#despre"
               className="scroll-indicator"
-              aria-label="Derulează în jos"
+              aria-label={t.scrollDown}
             >
               <div className="scroll-line" />
             </a>
@@ -952,12 +1183,12 @@ export default function Home() {
 
       <section className="intro-section" id="despre">
         <span className="section-label">
-          O EVADARE DIN COTIDIAN
+          {t.introLabel}
         </span>
 
         <div className="gold-line gold-line-dark" />
 
-        <h2>Redescoperă bucuria lucrurilor simple.</h2>
+        <h2>{t.introTitle}</h2>
 
         <div
           style={{
@@ -968,56 +1199,9 @@ export default function Home() {
             margin: "40px auto 0",
           }}
         >
-          <p>
-            În Maramureș există încă locuri unde timpul are
-            infinită răbdare. Și unde găsești liniște. Un
-            anume tip de liniște — liniștea naturală a
-            dealurilor, presărată cu tril de păsări și
-            foșnet de frunze, în seri care se prelungesc
-            mult după ora obișnuită de culcare.
-          </p>
-
-          <p>
-            Domeniul Gruiul Lupului se află în Bocicoiel,
-            în Maramureșul Istoric, într-un colț de lume
-            în care nimeni nu se grăbește nicăieri. Nu
-            promitem că veți auzi lupi noaptea — deși,
-            dacă se întâmplă, ar fi probabil cel mai
-            autentic sunet de fundal posibil.
-          </p>
-
-          <p>
-            În inima domeniului se află o casă cu o
-            poveste de peste o sută de ani. Am ales să o
-            restaurăm cu grijă și respect pentru ceea ce
-            a fost odinioară, cu ajutorul meșterilor
-            populari din zonă, oameni care cunosc
-            rostul lemnului și duc mai departe
-            meșteșugurile moștenite din generație în
-            generație. Nu ne-am dorit să îi ștergem
-            urmele timpului, ci să le păstrăm farmecul,
-            aducând firesc alături de ele confortul
-            zilelor noastre. Pentru că unele lucruri
-            devin mai frumoase tocmai prin anii pe care
-            îi poartă.
-          </p>
-
-          <p>
-            Ce am vrut, de fapt, să construim aici a fost
-            o oază a simplității — un loc în care oamenii
-            să poată veni împreună, să coexiste armonios,
-            să stea la masă în tihnă, să gătească afară și
-            să adoarmă într-o liniște pe care orașele au
-            uitat-o de mult.
-          </p>
-
-          <p>
-            Gruiul Lupului este exact ceea ce ar trebui
-            să fie orice loc bun de plecat din oraș:
-            multă natură, suficient spațiu și liniștea
-            aceea rară în care simți că nu trebuie să
-            faci nimic în mod special ca să îți fie bine.
-          </p>
+          {t.paragraphs.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
         </div>
       </section>
 
@@ -1025,12 +1209,12 @@ export default function Home() {
 
       <section className="preview-section" id="camere">
         <span className="section-label">
-          CONFORT ȘI RAFINAMENT
+          {t.roomsLabel}
         </span>
 
         <div className="gold-line gold-line-dark" />
 
-        <h2>Camerele noastre</h2>
+        <h2>{t.roomsTitle}</h2>
 
         <div className="rooms-grid">
           {roomImages.map((number) => (
@@ -1038,19 +1222,19 @@ export default function Home() {
               <Link
                 href={`/camere/${number}`}
                 className="room-card-link"
-                aria-label={`Descoperă Camera ${number}`}
+                aria-label={`${t.room} ${number}`}
               >
                 <div className="room-image">
                   <Image
                     src={`/images/camere/camera (${number}).webp`}
-                    alt={`Camera ${number} - Domeniul Gruiu Lupului`}
+                    alt={`${t.room} ${number} - Domeniul Gruiu Lupului`}
                     fill
                     sizes="(max-width: 768px) 85vw, 25vw"
                   />
                 </div>
 
                 <h3 className="room-name">
-                  Camera {number}
+                  {t.room} {number}
                 </h3>
               </Link>
             </article>
@@ -1064,46 +1248,45 @@ export default function Home() {
         <div className="contact-layout">
           <nav
             className="footer-navigation"
-            aria-label="Navigare secundară"
+            aria-label={t.secondaryNavigation}
           >
             <span className="footer-navigation-title">
-              Explorează
+              {t.explore}
             </span>
 
             <div className="footer-navigation-line" />
 
             <div className="footer-navigation-links">
-              <a href="#despre">Despre</a>
+              <a href="#despre">{t.about}</a>
 
-              <a href="#camere">Camere</a>
+              <a href="#camere">{t.rooms}</a>
 
               <Link href="/galerie-foto">
-                Galerie foto
+                {t.photoGallery}
               </Link>
 
               <Link href="/galerie-video">
-                Galerie video
+                {t.videoGallery}
               </Link>
 
-              <a href="#contact">Contact</a>
+              <a href="#contact">{t.contact}</a>
 
-              <a href="#contact">Rezervă</a>
+              <a href="#contact">{t.book}</a>
             </div>
           </nav>
 
           <div className="contact-main">
             <span className="section-label">
-              TE AȘTEPTĂM
+              {t.welcome}
             </span>
 
-            <h2>Domeniul Gruiu Lupului</h2>
+            <h2 lang="ro" translate="no">
+              Domeniul Gruiu Lupului
+            </h2>
 
-            <p>Maramureș, România</p>
+            <p>{t.country}</p>
 
-            <p>
-              Informațiile pentru rezervări și contact
-              vor fi adăugate aici.
-            </p>
+            <p>{t.contactInfo}</p>
           </div>
         </div>
       </section>
@@ -1112,8 +1295,11 @@ export default function Home() {
 
       <footer className="footer">
         <p>
-          © 2026 Domeniul Gruiu Lupului.
-          Toate drepturile rezervate.
+          © 2026{" "}
+          <span lang="ro" translate="no">
+            Domeniul Gruiu Lupului
+          </span>
+          . {t.rights}
         </p>
       </footer>
     </main>
