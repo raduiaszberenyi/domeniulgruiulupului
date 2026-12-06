@@ -1,948 +1,766 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
+import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 
-const roomImages = [1, 2, 3, 4];
+/* FOTOGRAFII DEMONSTRATIVE */
 
-export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [galleryOpen, setGalleryOpen] = useState(false);
+const rooms: Record<
+  string,
+  {
+    name: string;
+    images: number[];
+  }
+> = {
+  "1": {
+    name: "Camera 1",
+    images: [1, 2, 5],
+  },
 
-  const galleryRef = useRef<HTMLDivElement>(null);
+  "2": {
+    name: "Camera 2",
+    images: [2, 4, 6],
+  },
 
-  function closeMenus() {
-    setMenuOpen(false);
-    setGalleryOpen(false);
+  "3": {
+    name: "Camera 3",
+    images: [3, 5, 7],
+  },
+
+  "4": {
+    name: "Camera 4",
+    images: [4, 6, 7],
+  },
+};
+
+export default function RoomPage() {
+  const params = useParams<{ id: string }>();
+  const room = rooms[params.id];
+
+  const [activeImage, setActiveImage] =
+    useState<number | null>(null);
+
+  const imageCount = room?.images.length ?? 0;
+
+  function nextImage() {
+    if (!imageCount) return;
+
+    setActiveImage((current) =>
+      current === null
+        ? null
+        : (current + 1) % imageCount
+    );
+  }
+
+  function previousImage() {
+    if (!imageCount) return;
+
+    setActiveImage((current) =>
+      current === null
+        ? null
+        : (current - 1 + imageCount) % imageCount
+    );
   }
 
   useEffect(() => {
-    function handleOutsideClick(event: PointerEvent) {
-      if (
-        galleryRef.current &&
-        !galleryRef.current.contains(event.target as Node)
-      ) {
-        setGalleryOpen(false);
-      }
-    }
+    setActiveImage(null);
+  }, [params.id]);
 
-    function handleEscape(event: KeyboardEvent) {
+  useEffect(() => {
+    if (activeImage === null || !imageCount) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setGalleryOpen(false);
-        setMenuOpen(false);
+        setActiveImage(null);
+      }
+
+      if (event.key === "ArrowRight") {
+        setActiveImage((current) =>
+          current === null
+            ? null
+            : (current + 1) % imageCount
+        );
+      }
+
+      if (event.key === "ArrowLeft") {
+        setActiveImage((current) =>
+          current === null
+            ? null
+            : (current - 1 + imageCount) % imageCount
+        );
       }
     }
 
-    document.addEventListener("pointerdown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener(
-        "pointerdown",
-        handleOutsideClick
-      );
-      document.removeEventListener(
-        "keydown",
-        handleEscape
-      );
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
-  }, []);
+  }, [activeImage, imageCount]);
+
+  if (!room) {
+    return (
+      <main
+        style={{
+          padding: "100px 20px",
+          textAlign: "center",
+          minHeight: "100vh",
+        }}
+      >
+        <h1>Camera nu a fost găsită.</h1>
+
+        <Link href="/#camere">
+          ← Înapoi la camere
+        </Link>
+      </main>
+    );
+  }
 
   return (
-    <main>
+    <main className="room-page">
       <style>{`
 
-        /* HERO PANORAMIC - BLUR SUBTIL */
-
-        #acasa.hero {
-          position: relative;
-          isolation: isolate;
+        .room-page {
+          min-height: 100vh;
           display: flex;
           flex-direction: column;
-          min-height: 100svh;
-          padding-bottom: 0;
-          background: #18211c;
-        }
-
-        #acasa .hero-background {
-          position: absolute;
-          inset: 0;
-          overflow: hidden;
-          z-index: -1;
-          pointer-events: none;
-        }
-
-        #acasa .hero-background::before {
-          content: "";
-          position: absolute;
-          inset: -3px;
-
-          background-image:
-            linear-gradient(
-              180deg,
-              rgba(17, 24, 20, 0.35) 0%,
-              rgba(17, 24, 20, 0.22) 35%,
-              rgba(17, 24, 20, 0.28) 65%,
-              rgba(17, 24, 20, 0.55) 100%
-            ),
-            url("/images/exterior/maramures.png");
-
-          background-size: cover;
-          background-position: center center;
-          background-repeat: no-repeat;
-
-          filter: blur(1px);
-        }
-
-        #acasa .topbar {
-          background: #18211c;
-          flex-shrink: 0;
-        }
-
-        #acasa .hero-shell {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          width: min(1320px, calc(100% - 32px));
-          padding: 90px 20px;
-          text-align: center;
-        }
-
-        #acasa .hero-shell::before,
-        #acasa .hero-shell::after {
-          content: none;
-          display: none;
-        }
-
-        #acasa .hero-text-top {
-          width: 100%;
-          max-width: 1200px;
-        }
-
-        #acasa .hero-text-bottom {
-          padding-top: 30px;
-          gap: 30px;
-        }
-
-        #acasa .hero-subtitle {
-          text-shadow:
-            0 2px 6px rgba(0, 0, 0, 0.6),
-            0 6px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        #acasa .discover-button {
-          background: rgba(24, 33, 28, 0.25);
-          backdrop-filter: blur(5px);
-        }
-
-        #acasa .discover-button:hover {
-          background: var(--gold);
-          color: var(--forest);
-        }
-
-        /* MARAMURES - ROMANIA - BOCICOEL */
-
-        #acasa .eyebrow {
-          color: #000000;
-          font-size: 24px;
-          font-weight: 700;
-
-          text-shadow:
-            0 1px 2px rgba(0, 0, 0, 0.22),
-            0 3px 6px rgba(0, 0, 0, 0.12);
-        }
-
-        #acasa .hero-location {
-          display: block;
-          margin-top: 12px;
-          font-size: 20px;
-          font-weight: 700;
-          letter-spacing: 5px;
-          color: #000000;
-          text-transform: uppercase;
-
-          text-shadow:
-            0 1px 2px rgba(0, 0, 0, 0.22),
-            0 3px 6px rgba(0, 0, 0, 0.12);
-        }
-
-        /* CAMERE - LINKURI CATRE GALERII */
-
-        @media (min-width: 769px) {
-          #camere .rooms-grid {
-            grid-template-columns: repeat(
-              4,
-              minmax(0, 1fr)
-            );
-            gap: 24px;
-          }
-        }
-
-        #camere .room-name {
-          font-family: var(--font-heading), Georgia, serif;
-          font-size: 32px;
-          font-weight: 500;
+          background: #f8f5ef;
           color: #18211c;
-          text-align: center;
-          margin: 22px 0 0;
-          letter-spacing: 0.3px;
-
-          transition: color 0.3s ease;
         }
 
-        #camere .room-card-link {
-          display: block;
+        /* BARA SUPERIOARA */
+
+        .room-header {
+          background: #18211c;
           width: 100%;
-          color: inherit;
-          text-decoration: none;
-          cursor: pointer;
         }
 
-        #camere .room-image {
-          overflow: hidden;
-        }
+        .room-header-inner {
+          width: min(1320px, calc(100% - 48px));
+          min-height: 100px;
+          margin: 0 auto;
 
-        #camere .room-image img {
-          transition: transform 0.6s ease;
-        }
-
-        @media (hover: hover) {
-          #camere .room-card-link:hover .room-image img {
-            transform: scale(1.05);
-          }
-
-          #camere .room-card-link:hover .room-name {
-            color: #b69a6a;
-          }
-        }
-
-        #camere .room-card-link:focus-visible {
-          outline: 2px solid #b69a6a;
-          outline-offset: 6px;
-          border-radius: 20px;
-        }
-
-        /* MENIU GALERIE */
-
-        .gallery-dropdown {
-          position: relative;
-        }
-
-        .gallery-trigger {
           display: flex;
           align-items: center;
-          justify-content: center;
-          gap: 8px;
-          padding: 0;
-          border: 0;
-          background: transparent;
-          color: rgba(248, 245, 239, 0.92);
-          font-family: inherit;
-          font-size: 15px;
-          cursor: pointer;
+          justify-content: space-between;
+          gap: 20px;
+        }
+
+        .room-header-logo {
+          width: 110px;
+          height: 76px;
+          object-fit: contain;
+        }
+
+        .room-header-back {
+          color: #e7dfd0;
+          font-size: 14px;
+          letter-spacing: 0.5px;
+          text-decoration: none;
           transition: color 0.25s ease;
         }
 
-        .gallery-trigger:hover,
-        .gallery-trigger[aria-expanded="true"] {
-          color: var(--gold-soft);
+        .room-header-back:hover {
+          color: #b69a6a;
         }
 
-        .gallery-chevron {
-          width: 7px;
-          height: 7px;
-          border-right: 1px solid currentColor;
-          border-bottom: 1px solid currentColor;
-          transform: translateY(-2px) rotate(45deg);
-          transition: transform 0.25s ease;
+        /* CONTINUT */
+
+        .room-content {
+          flex: 1;
+          width: min(1280px, calc(100% - 64px));
+          margin: 0 auto;
+          padding: 80px 0 100px;
+          text-align: center;
         }
 
-        .gallery-trigger[aria-expanded="true"]
-        .gallery-chevron {
-          transform: translateY(2px) rotate(225deg);
+        .room-eyebrow {
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 4px;
+          color: #9c8050;
+          text-transform: uppercase;
         }
 
-        .gallery-submenu {
-          position: absolute;
-          top: calc(100% + 20px);
-          left: 50%;
-          transform: translateX(-50%);
-          width: 195px;
-          padding: 8px;
-          background: #202a24;
-          border: 1px solid rgba(182, 154, 106, 0.35);
-          border-radius: 12px;
+        .room-gold-line {
+          width: 65px;
+          height: 1px;
+          background: #b69a6a;
+          margin: 24px auto;
+        }
+
+        .room-title {
+          font-family: var(--font-heading), Georgia, serif;
+          font-size: clamp(48px, 6vw, 80px);
+          line-height: 1.15;
+          font-weight: 500;
+          margin: 0 0 20px;
+          color: #18211c;
+        }
+
+        .room-description {
+          font-size: 16px;
+          line-height: 1.8;
+          color: #66675e;
+          max-width: 650px;
+          margin: 0 auto 55px;
+        }
+
+        /* GALERIE */
+
+        .room-photo-grid {
+          display: grid;
+          grid-template-columns: repeat(
+            3,
+            minmax(0, 1fr)
+          );
+          gap: 24px;
+        }
+
+        .room-photo {
+          position: relative;
+          display: block;
+          width: 100%;
+          aspect-ratio: 4 / 5;
+
+          border: 0;
+          border-radius: 20px;
+          padding: 0;
+          overflow: hidden;
+
+          cursor: zoom-in;
+          background: #e7dfd0;
 
           box-shadow:
-            0 12px 30px rgba(0, 0, 0, 0.25),
-            0 4px 10px rgba(0, 0, 0, 0.15);
-
-          z-index: 100;
-          animation: dropdownFade 0.2s ease both;
+            0 12px 35px rgba(24, 33, 28, 0.09);
         }
 
-        .gallery-submenu[hidden] {
-          display: none;
+        .room-photo img {
+          object-fit: cover;
+          transition: transform 0.6s ease;
         }
 
-        .navigation .gallery-submenu a {
+        .room-photo:focus-visible {
+          outline: 2px solid #b69a6a;
+          outline-offset: 5px;
+        }
+
+        .room-photo-zoom {
+          position: absolute;
+          bottom: 18px;
+          right: 18px;
+
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+
           display: flex;
           align-items: center;
-          gap: 12px;
-          padding: 14px 12px;
+          justify-content: center;
+
+          background: rgba(24, 33, 28, 0.55);
+          backdrop-filter: blur(5px);
+          color: #ffffff;
+
+          transition: background 0.3s ease;
+        }
+
+        @media (hover: hover) {
+          .room-photo:hover img {
+            transform: scale(1.05);
+          }
+
+          .room-photo:hover .room-photo-zoom {
+            background: #18211c;
+          }
+        }
+
+        /* BUTOANE */
+
+        .room-actions {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 16px;
+          margin-top: 55px;
+        }
+
+        .room-action-button {
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+
+          min-height: 50px;
+          padding: 14px 28px;
+
+          border: 1px solid #b69a6a;
           border-radius: 6px;
+
+          color: #18211c;
           font-size: 14px;
-          white-space: nowrap;
-          text-align: left;
-          color: var(--cream);
+          text-decoration: none;
 
           transition:
-            color 0.25s ease,
-            background 0.25s ease;
+            background 0.25s ease,
+            color 0.25s ease;
         }
 
-        .navigation .gallery-submenu a:hover {
-          color: var(--gold-soft);
-          background: rgba(182, 154, 106, 0.1);
+        .room-action-button:hover {
+          background: #18211c;
+          color: #e7dfd0;
         }
 
-        .navigation .gallery-submenu a::after {
-          display: none;
+        .room-action-primary {
+          background: #18211c;
+          color: #e7dfd0;
+          border-color: #18211c;
         }
 
-        .gallery-submenu svg {
-          width: 18px;
-          height: 18px;
-          flex-shrink: 0;
-          color: var(--gold-soft);
+        .room-action-primary:hover {
+          background: #b69a6a;
+          color: #18211c;
+          border-color: #b69a6a;
         }
 
-        .gallery-submenu a + a {
-          border-top: 1px solid rgba(182, 154, 106, 0.12);
+        /* CELELALTE CAMERE */
+
+        .other-rooms {
+          margin-top: 80px;
+          padding-top: 35px;
+          border-top: 1px solid rgba(182,154,106,0.3);
         }
 
-        @keyframes dropdownFade {
-          from {
-            opacity: 0;
-            margin-top: -6px;
-          }
-
-          to {
-            opacity: 1;
-            margin-top: 0;
-          }
-        }
-
-        /* CONTACT */
-
-        .contact-layout {
-          width: 100%;
-          max-width: 1320px;
-          margin: 0 auto;
-
-          display: grid;
-          grid-template-columns:
-            minmax(150px, 1fr)
-            minmax(0, 3fr)
-            minmax(150px, 1fr);
-
-          align-items: center;
-          gap: 30px;
-        }
-
-        .footer-navigation {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          text-align: left;
-          padding-left: 12px;
-        }
-
-        .footer-navigation-title {
-          color: var(--gold-soft);
+        .other-rooms-title {
+          margin-bottom: 25px;
+          color: #66675e;
           font-size: 11px;
           font-weight: 600;
           letter-spacing: 3px;
           text-transform: uppercase;
         }
 
-        .footer-navigation-line {
-          width: 35px;
-          height: 1px;
-          background: var(--gold);
-          margin: 18px 0 20px;
-        }
-
-        .footer-navigation-links {
+        .other-rooms-links {
           display: flex;
-          flex-direction: column;
-          align-items: flex-start;
+          justify-content: center;
+          flex-wrap: wrap;
           gap: 15px;
         }
 
-        .footer-navigation-links a {
+        .other-rooms-links a {
+          padding: 12px 22px;
+          border: 1px solid rgba(182,154,106,0.5);
+          border-radius: 6px;
+          text-decoration: none;
+          color: #18211c;
+          font-family: var(--font-heading), Georgia, serif;
+          font-size: 20px;
+          transition: background 0.25s ease;
+        }
+
+        .other-rooms-links a:hover {
+          background: #e7dfd0;
+        }
+
+        /* LIGHTBOX - POZA PE TOT ECRANUL */
+
+        .room-lightbox {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          background: rgba(10, 15, 12, 0.96);
+          padding: 70px 80px;
+        }
+
+        .room-lightbox-image {
           position: relative;
-          display: inline-block;
-          color: rgba(231, 223, 208, 0.85);
-          font-size: 14px;
-          font-weight: 400;
-          letter-spacing: 0.4px;
-
-          transition:
-            color 0.25s ease,
-            transform 0.25s ease;
-        }
-
-        .footer-navigation-links a::after {
-          content: "";
-          position: absolute;
-          bottom: -5px;
-          left: 0;
-          width: 0;
-          height: 1px;
-          background: var(--gold);
-          transition: width 0.25s ease;
-        }
-
-        .footer-navigation-links a:hover {
-          color: var(--gold-soft);
-          transform: translateX(4px);
-        }
-
-        .footer-navigation-links a:hover::after {
           width: 100%;
+          height: 100%;
+          max-width: 1400px;
         }
 
-        .contact-main {
-          grid-column: 2;
+        .room-lightbox-image img {
+          object-fit: contain;
+        }
+
+        .room-lightbox-button {
+          position: absolute;
+          z-index: 2;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          width: 48px;
+          height: 48px;
+
+          border: 1px solid rgba(255,255,255,0.3);
+          border-radius: 50%;
+
+          background: rgba(255,255,255,0.08);
+          color: #ffffff;
+
+          font-size: 26px;
+          cursor: pointer;
+
+          transition: background 0.25s ease;
+        }
+
+        .room-lightbox-button:hover {
+          background: rgba(255,255,255,0.2);
+        }
+
+        .room-lightbox-close {
+          top: 24px;
+          right: 24px;
+        }
+
+        .room-lightbox-prev {
+          left: 20px;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        .room-lightbox-next {
+          right: 20px;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        .room-lightbox-counter {
+          position: absolute;
+          bottom: 25px;
+          left: 50%;
+          transform: translateX(-50%);
+          color: #ffffff;
+          font-size: 13px;
+          letter-spacing: 3px;
+        }
+
+        /* FOOTER */
+
+        .room-footer {
+          background: #18211c;
+          color: #e7dfd0;
+          padding: 30px 20px;
           text-align: center;
+          font-size: 12px;
+          line-height: 1.7;
         }
 
         /* TABLETA */
 
         @media (max-width: 1024px) {
-          .gallery-trigger {
-            font-size: 14px;
-          }
-
-          .contact-layout {
+          .room-photo-grid {
+            grid-template-columns: repeat(
+              2,
+              minmax(0, 1fr)
+            );
             gap: 20px;
           }
-
-          .footer-navigation {
-            padding-left: 0;
-          }
         }
 
-        /* MENIU SI CONTACT MOBIL */
+        /* TELEFON */
 
-        @media (max-width: 860px) {
-          .gallery-dropdown {
-            width: 100%;
+        @media (max-width: 600px) {
+          .room-header-inner {
+            width: calc(100% - 32px);
+            min-height: 80px;
           }
 
-          .gallery-trigger {
-            width: 100%;
-            min-height: 48px;
-            justify-content: space-between;
-            padding: 15px 0;
-            font-size: 15px;
-            text-align: left;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+          .room-header-logo {
+            width: 90px;
+            height: 62px;
           }
 
-          .gallery-submenu {
-            position: static;
-            transform: none;
-            width: 100%;
-            margin-top: 8px;
-            margin-bottom: 8px;
-            padding: 4px 10px;
-            background: rgba(182,154,106,0.05);
-            border: 0;
-            border-left: 1px solid var(--gold);
-            border-radius: 0 8px 8px 0;
-            box-shadow: none;
-            animation: none;
+          .room-header-back {
+            font-size: 12px;
           }
 
-          .navigation .gallery-submenu a {
-            padding: 15px 12px;
-            font-size: 14px;
+          .room-content {
+            width: calc(100% - 36px);
+            padding: 55px 0 65px;
           }
 
-          .contact-layout {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 45px;
-          }
-
-          .contact-main {
-            order: 1;
-            width: 100%;
-          }
-
-          .footer-navigation {
-            order: 2;
-            width: 100%;
-            max-width: 360px;
-            padding: 30px 0 0;
-            border-top: 1px solid rgba(182,154,106,0.2);
-          }
-
-          .footer-navigation-links {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            width: 100%;
-            gap: 18px 28px;
-          }
-
-          .footer-navigation-links a {
-            font-size: 14px;
-            justify-self: start;
-            padding: 5px 0;
-          }
-
-          .footer-navigation-links a:hover {
-            transform: none;
-          }
-        }
-
-        /* TELEFON MOBIL */
-
-        @media (max-width: 768px) {
-          #acasa.hero {
-            min-height: 100svh;
-          }
-
-          #acasa .hero-background::before {
-            background-position: center center;
-          }
-
-          #acasa .hero-shell {
-            width: calc(100% - 20px);
-            padding: 60px 5px;
-          }
-
-          #acasa .hero-text-bottom {
-            padding-top: 24px;
-            gap: 25px;
-          }
-
-          #acasa .hero-name {
-            font-size: clamp(1.7rem, 8.5vw, 4rem);
-          }
-
-          #acasa .hero-subtitle {
-            max-width: 340px;
-            padding: 0 10px;
-          }
-
-          #camere .room-name {
-            font-size: 28px;
-            margin-top: 16px;
-          }
-
-          #acasa .eyebrow {
-            font-size: 18px;
-            font-weight: 700;
+          .room-eyebrow {
+            font-size: 9px;
             letter-spacing: 2.5px;
           }
 
-          #acasa .hero-location {
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            margin-top: 9px;
+          .room-description {
+            font-size: 15px;
+            margin-bottom: 35px;
+          }
+
+          .room-photo-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+          }
+
+          .room-photo {
+            border-radius: 16px;
+          }
+
+          .room-actions {
+            flex-direction: column;
+            margin-top: 35px;
+          }
+
+          .room-action-button {
+            width: 100%;
+            max-width: 320px;
+          }
+
+          .other-rooms {
+            margin-top: 50px;
+          }
+
+          .other-rooms-links {
+            gap: 8px;
+          }
+
+          .other-rooms-links a {
+            padding: 10px 12px;
+            font-size: 17px;
+          }
+
+          .room-lightbox {
+            padding: 70px 12px;
+          }
+
+          .room-lightbox-button {
+            width: 40px;
+            height: 40px;
+          }
+
+          .room-lightbox-prev {
+            left: 8px;
+          }
+
+          .room-lightbox-next {
+            right: 8px;
+          }
+
+          .room-lightbox-close {
+            top: 16px;
+            right: 16px;
           }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .footer-navigation-links a,
-          .footer-navigation-links a::after,
-          #camere .room-image img,
-          #camere .room-name {
+          .room-photo img {
             transition: none;
           }
 
-          #camere .room-card-link:hover .room-image img {
+          .room-photo:hover img {
             transform: none;
           }
         }
 
       `}</style>
 
-      {/* HERO */}
+      {/* HEADER */}
 
-      <section className="hero" id="acasa">
-
-        {/* BACKGROUND CU BLUR SUBTIL */}
-
-        <div
-          className="hero-background"
-          aria-hidden="true"
-        />
-
-        <header className="topbar">
-          <a
-            href="#acasa"
-            className="brand"
-            aria-label="Domeniul Gruiu Lupului"
-            onClick={closeMenus}
-          >
+      <header className="room-header">
+        <div className="room-header-inner">
+          <Link href="/" aria-label="Pagina principală">
             <Image
               src="/logo/logo.png"
               alt="Domeniul Gruiu Lupului"
-              width={80}
-              height={80}
-              className="brand-logo"
+              width={110}
+              height={76}
+              className="room-header-logo"
             />
-          </a>
+          </Link>
 
-          <nav
-            id="navigation"
-            className={`navigation ${menuOpen ? "open" : ""}`}
-            aria-label="Navigare principală"
+          <Link
+            href="/#camere"
+            className="room-header-back"
           >
-            <a href="#despre" onClick={closeMenus}>
-              Despre
-            </a>
-
-            <a href="#camere" onClick={closeMenus}>
-              Camere
-            </a>
-
-            <div className="gallery-dropdown" ref={galleryRef}>
-              <button
-                type="button"
-                className="gallery-trigger"
-                onClick={() => setGalleryOpen((open) => !open)}
-                aria-expanded={galleryOpen}
-                aria-controls="gallery-submenu"
-              >
-                Galerie
-
-                <span
-                  className="gallery-chevron"
-                  aria-hidden="true"
-                />
-              </button>
-
-              <div
-                id="gallery-submenu"
-                className="gallery-submenu"
-                hidden={!galleryOpen}
-              >
-                <Link
-                  href="/galerie-foto"
-                  onClick={closeMenus}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="3"
-                      width="18"
-                      height="18"
-                      rx="3"
-                    />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
-
-                  Galerie foto
-                </Link>
-
-                <Link
-                  href="/galerie-video"
-                  onClick={closeMenus}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="4"
-                      width="18"
-                      height="16"
-                      rx="3"
-                    />
-                    <path d="m10 8 6 4-6 4z" />
-                  </svg>
-
-                  Galerie video
-                </Link>
-              </div>
-            </div>
-
-            <a href="#contact" onClick={closeMenus}>
-              Contact
-            </a>
-
-            <a
-              href="#contact"
-              className="mobile-booking"
-              onClick={closeMenus}
-            >
-              Rezervă
-            </a>
-          </nav>
-
-          <a
-            href="#contact"
-            className="booking-button"
-            onClick={closeMenus}
-          >
-            Rezervă
-          </a>
-
-          <button
-            type="button"
-            className={`menu-toggle ${menuOpen ? "active" : ""}`}
-            onClick={() => {
-              setMenuOpen(!menuOpen);
-              setGalleryOpen(false);
-            }}
-            aria-label={
-              menuOpen ? "Închide meniul" : "Deschide meniul"
-            }
-            aria-expanded={menuOpen}
-            aria-controls="navigation"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-        </header>
-
-        <div className="hero-shell">
-          <div className="hero-text hero-text-top">
-            <span className="eyebrow">
-              MARAMUREȘ · ROMÂNIA
-            </span>
-
-            <span className="hero-location">
-              BOCICOEL
-            </span>
-
-            <div className="gold-line" />
-
-            <h1>
-              <span className="hero-domain">
-                Domeniul
-              </span>
-
-              <span className="hero-name">
-                Gruiu Lupului
-              </span>
-            </h1>
-          </div>
-
-          <div className="hero-text hero-text-bottom">
-            <p className="hero-subtitle">
-              Acolo unde tradiția întâlnește eleganța.
-            </p>
-
-            <a href="#despre" className="discover-button">
-              Descoperă experiența
-            </a>
-
-            <a
-              href="#despre"
-              className="scroll-indicator"
-              aria-label="Derulează în jos"
-            >
-              <div className="scroll-line" />
-            </a>
-          </div>
+            ← Înapoi la camere
+          </Link>
         </div>
-      </section>
+      </header>
 
-      {/* DESPRE DOMENIU */}
+      {/* GALERIA CAMEREI */}
 
-      <section className="intro-section" id="despre">
-        <span className="section-label">
-          O EVADARE DIN COTIDIAN
+      <section className="room-content">
+        <span className="room-eyebrow">
+          DOMENIUL GRUIU LUPULUI
         </span>
 
-        <div className="gold-line gold-line-dark" />
+        <div className="room-gold-line" />
 
-        <h2>Redescoperă bucuria lucrurilor simple.</h2>
+        <h1 className="room-title">
+          {room.name}
+        </h1>
 
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "28px",
-            maxWidth: "900px",
-            margin: "40px auto 0",
-          }}
-        >
-          <p>
-            În Maramureș există încă locuri unde timpul are
-            infinită răbdare. Și unde găsești liniște. Un
-            anume tip de liniște — liniștea naturală a
-            dealurilor, presărată cu tril de păsări și
-            foșnet de frunze, în seri care se prelungesc
-            mult după ora obișnuită de culcare.
-          </p>
+        <p className="room-description">
+          Un refugiu de liniște și confort, unde
+          simplitatea și farmecul Maramureșului
+          se întâlnesc firesc.
+        </p>
 
-          <p>
-            Domeniul Gruiul Lupului se află în Bocicoiel,
-            în Maramureșul Istoric, într-un colț de lume
-            în care nimeni nu se grăbește nicăieri. Nu
-            promitem că veți auzi lupi noaptea — deși,
-            dacă se întâmplă, ar fi probabil cel mai
-            autentic sunet de fundal posibil.
-          </p>
+        <div className="room-photo-grid">
+          {room.images.map((image, index) => (
+            <button
+              type="button"
+              className="room-photo"
+              key={`${image}-${index}`}
+              onClick={() => setActiveImage(index)}
+              aria-label={`Mărește fotografia ${index + 1}`}
+            >
+              <Image
+                src={`/images/camere/camera (${image}).webp`}
+                alt={`${room.name} - Fotografie ${index + 1}`}
+                fill
+                sizes="(max-width: 600px) 95vw, (max-width: 1024px) 50vw, 33vw"
+              />
 
-          <p>
-            În inima domeniului se află o casă cu o
-            poveste de peste o sută de ani. Am ales să o
-            restaurăm cu grijă și respect pentru ceea ce
-            a fost odinioară, cu ajutorul meșterilor
-            populari din zonă, oameni care cunosc
-            rostul lemnului și duc mai departe
-            meșteșugurile moștenite din generație în
-            generație. Nu ne-am dorit să îi ștergem
-            urmele timpului, ci să le păstrăm farmecul,
-            aducând firesc alături de ele confortul
-            zilelor noastre. Pentru că unele lucruri
-            devin mai frumoase tocmai prin anii pe care
-            îi poartă.
-          </p>
-
-          <p>
-            Ce am vrut, de fapt, să construim aici a fost
-            o oază a simplității — un loc în care oamenii
-            să poată veni împreună, să coexiste armonios,
-            să stea la masă în tihnă, să gătească afară și
-            să adoarmă într-o liniște pe care orașele au
-            uitat-o de mult.
-          </p>
-
-          <p>
-            Gruiul Lupului este exact ceea ce ar trebui
-            să fie orice loc bun de plecat din oraș:
-            multă natură, suficient spațiu și liniștea
-            aceea rară în care simți că nu trebuie să
-            faci nimic în mod special ca să îți fie bine.
-          </p>
-        </div>
-      </section>
-
-      {/* CAMERE - CLICK PE FIECARE CAMERA */}
-
-      <section className="preview-section" id="camere">
-        <span className="section-label">
-          CONFORT ȘI RAFINAMENT
-        </span>
-
-        <div className="gold-line gold-line-dark" />
-
-        <h2>Camerele noastre</h2>
-
-        <div className="rooms-grid">
-          {roomImages.map((number) => (
-            <article className="room-card" key={number}>
-              <Link
-                href={`/camere/${number}`}
-                className="room-card-link"
-                aria-label={`Descoperă Camera ${number}`}
+              <span
+                className="room-photo-zoom"
+                aria-hidden="true"
               >
-                <div className="room-image">
-                  <Image
-                    src={`/images/camere/camera (${number}).webp`}
-                    alt={`Camera ${number} - Domeniul Gruiu Lupului`}
-                    fill
-                    sizes="(max-width: 768px) 85vw, 25vw"
-                  />
-                </div>
-
-                <h3 className="room-name">
-                  Camera {number}
-                </h3>
-              </Link>
-            </article>
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                >
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m16 16 5 5" />
+                  <path d="M7.5 10.5h6" />
+                  <path d="M10.5 7.5v6" />
+                </svg>
+              </span>
+            </button>
           ))}
         </div>
-      </section>
 
-      {/* CONTACT */}
+        {/* BUTOANE */}
 
-      <section className="contact-section" id="contact">
-        <div className="contact-layout">
-          <nav
-            className="footer-navigation"
-            aria-label="Navigare secundară"
+        <div className="room-actions">
+          <Link
+            href="/#camere"
+            className="room-action-button"
           >
-            <span className="footer-navigation-title">
-              Explorează
-            </span>
+            ← Înapoi la camere
+          </Link>
 
-            <div className="footer-navigation-line" />
+          <Link
+            href="/#contact"
+            className="room-action-button room-action-primary"
+          >
+            Rezervă
+          </Link>
+        </div>
 
-            <div className="footer-navigation-links">
-              <a href="#despre">Despre</a>
+        {/* NAVIGARE CATRE ALTE CAMERE */}
 
-              <a href="#camere">Camere</a>
+        <div className="other-rooms">
+          <p className="other-rooms-title">
+            Descoperă și celelalte camere
+          </p>
 
-              <Link href="/galerie-foto">
-                Galerie foto
-              </Link>
-
-              <Link href="/galerie-video">
-                Galerie video
-              </Link>
-
-              <a href="#contact">Contact</a>
-
-              <a href="#contact">Rezervă</a>
-            </div>
-          </nav>
-
-          <div className="contact-main">
-            <span className="section-label">
-              TE AȘTEPTĂM
-            </span>
-
-            <h2>Domeniul Gruiu Lupului</h2>
-
-            <p>Maramureș, România</p>
-
-            <p>
-              Informațiile pentru rezervări și contact
-              vor fi adăugate aici.
-            </p>
+          <div className="other-rooms-links">
+            {Object.entries(rooms)
+              .filter(([id]) => id !== params.id)
+              .map(([id, otherRoom]) => (
+                <Link
+                  key={id}
+                  href={`/camere/${id}`}
+                >
+                  {otherRoom.name}
+                </Link>
+              ))}
           </div>
         </div>
       </section>
+
+      {/* LIGHTBOX */}
+
+      {activeImage !== null &&
+        room.images[activeImage] !== undefined && (
+          <div
+            className="room-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Galerie foto ${room.name}`}
+            onClick={() => setActiveImage(null)}
+          >
+            <div
+              className="room-lightbox-image"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <Image
+                src={`/images/camere/camera (${room.images[activeImage]}).webp`}
+                alt={`${room.name} - Fotografie ${activeImage + 1}`}
+                fill
+                sizes="100vw"
+                priority
+              />
+            </div>
+
+            <button
+              type="button"
+              className="room-lightbox-button room-lightbox-close"
+              onClick={() => setActiveImage(null)}
+              aria-label="Închide fotografia"
+              autoFocus
+            >
+              ×
+            </button>
+
+            <button
+              type="button"
+              className="room-lightbox-button room-lightbox-prev"
+              onClick={(event) => {
+                event.stopPropagation();
+                previousImage();
+              }}
+              aria-label="Fotografia anterioară"
+            >
+              ‹
+            </button>
+
+            <button
+              type="button"
+              className="room-lightbox-button room-lightbox-next"
+              onClick={(event) => {
+                event.stopPropagation();
+                nextImage();
+              }}
+              aria-label="Fotografia următoare"
+            >
+              ›
+            </button>
+
+            <span className="room-lightbox-counter">
+              {activeImage + 1} / {room.images.length}
+            </span>
+          </div>
+        )}
 
       {/* FOOTER */}
 
-      <footer className="footer">
-        <p>
-          © 2026 Domeniul Gruiu Lupului.
-          Toate drepturile rezervate.
-        </p>
+      <footer className="room-footer">
+        © 2026 Domeniul Gruiu Lupului.
+        Toate drepturile rezervate.
       </footer>
     </main>
   );
