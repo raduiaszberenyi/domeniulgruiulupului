@@ -18,6 +18,19 @@ export default function Home() {
     setGalleryOpen(false);
   }
 
+  function scrollToTop() {
+    closeMenus();
+
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+        ? "auto"
+        : "smooth",
+    });
+  }
+
   useEffect(() => {
     function handleOutsideClick(event: PointerEvent) {
       if (
@@ -43,6 +56,7 @@ export default function Home() {
         "pointerdown",
         handleOutsideClick
       );
+
       document.removeEventListener(
         "keydown",
         handleEscape
@@ -54,13 +68,98 @@ export default function Home() {
     <main>
       <style>{`
 
-        /* HERO PANORAMIC */
+        /* ==========================
+           LOGO FIX - PNG TRANSPARENT
+        ========================== */
+
+        .fixed-brand {
+          position: fixed;
+          top: 8px;
+          left: max(
+            24px,
+            calc((100% - 1320px) / 2 + 20px)
+          );
+
+          z-index: 1000;
+
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          width: 144px;
+          height: 100px;
+          padding: 6px;
+
+          background: transparent;
+          border: none;
+          box-shadow: none;
+
+          text-decoration: none;
+          cursor: pointer;
+        }
+
+        .fixed-brand-image {
+          width: 132px;
+          height: 94px;
+          object-fit: contain;
+
+          background: transparent;
+          border: none;
+          box-shadow: none;
+          filter: none;
+
+          transform: none;
+          animation: none;
+        }
+
+        .fixed-brand:hover {
+          background: transparent;
+          box-shadow: none;
+        }
+
+        .fixed-brand:hover .fixed-brand-image {
+          transform: none;
+          filter: none;
+        }
+
+        .fixed-brand:focus-visible {
+          outline: 2px solid #FBE5BF;
+          outline-offset: 3px;
+        }
+
+        /* SPATIU REZERVAT LOGOULUI */
+
+        #acasa .brand-placeholder {
+          display: block;
+          width: 144px;
+          height: 100px;
+          pointer-events: none;
+        }
+
+        /* HERO PANORAMIC - BLUR SUBTIL */
 
         #acasa.hero {
+          position: relative;
+          isolation: isolate;
           display: flex;
           flex-direction: column;
           min-height: 100svh;
           padding-bottom: 0;
+          background: #18211c;
+        }
+
+        #acasa .hero-background {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          z-index: -1;
+          pointer-events: none;
+        }
+
+        #acasa .hero-background::before {
+          content: "";
+          position: absolute;
+          inset: -3px;
 
           background-image:
             linear-gradient(
@@ -75,10 +174,13 @@ export default function Home() {
           background-size: cover;
           background-position: center center;
           background-repeat: no-repeat;
-          background-color: #18211c;
+
+          filter: blur(1px);
         }
 
         #acasa .topbar {
+          position: relative;
+          top: auto;
           background: #18211c;
           flex-shrink: 0;
         }
@@ -116,9 +218,16 @@ export default function Home() {
             0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
+        /* BUTON ORIGINAL */
+
         #acasa .discover-button {
           background: rgba(24, 33, 28, 0.25);
+
           backdrop-filter: blur(5px);
+          -webkit-backdrop-filter: blur(5px);
+
+          border-width: 1px;
+          border-radius: 0;
         }
 
         #acasa .discover-button:hover {
@@ -152,7 +261,7 @@ export default function Home() {
             0 3px 6px rgba(0, 0, 0, 0.12);
         }
 
-        /* CAMERE - LINKURI CATRE GALERII */
+        /* CAMERE */
 
         @media (min-width: 769px) {
           #camere .rooms-grid {
@@ -160,6 +269,7 @@ export default function Home() {
               4,
               minmax(0, 1fr)
             );
+
             gap: 24px;
           }
         }
@@ -219,13 +329,16 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           gap: 8px;
+
           padding: 0;
           border: 0;
           background: transparent;
+
           color: rgba(248, 245, 239, 0.92);
           font-family: inherit;
           font-size: 15px;
           cursor: pointer;
+
           transition: color 0.25s ease;
         }
 
@@ -237,8 +350,10 @@ export default function Home() {
         .gallery-chevron {
           width: 7px;
           height: 7px;
+
           border-right: 1px solid currentColor;
           border-bottom: 1px solid currentColor;
+
           transform: translateY(-2px) rotate(45deg);
           transition: transform 0.25s ease;
         }
@@ -253,8 +368,10 @@ export default function Home() {
           top: calc(100% + 20px);
           left: 50%;
           transform: translateX(-50%);
+
           width: 195px;
           padding: 8px;
+
           background: #202a24;
           border: 1px solid rgba(182, 154, 106, 0.35);
           border-radius: 12px;
@@ -275,8 +392,10 @@ export default function Home() {
           display: flex;
           align-items: center;
           gap: 12px;
+
           padding: 14px 12px;
           border-radius: 6px;
+
           font-size: 14px;
           white-space: nowrap;
           text-align: left;
@@ -304,7 +423,12 @@ export default function Home() {
         }
 
         .gallery-submenu a + a {
-          border-top: 1px solid rgba(182, 154, 106, 0.12);
+          border-top: 1px solid rgba(
+            182,
+            154,
+            106,
+            0.12
+          );
         }
 
         @keyframes dropdownFade {
@@ -369,6 +493,7 @@ export default function Home() {
         .footer-navigation-links a {
           position: relative;
           display: inline-block;
+
           color: rgba(231, 223, 208, 0.85);
           font-size: 14px;
           font-weight: 400;
@@ -407,6 +532,22 @@ export default function Home() {
         /* TABLETA */
 
         @media (max-width: 1024px) {
+          .fixed-brand {
+            left: 24px;
+            width: 128px;
+            height: 88px;
+          }
+
+          .fixed-brand-image {
+            width: 116px;
+            height: 80px;
+          }
+
+          #acasa .brand-placeholder {
+            width: 128px;
+            height: 88px;
+          }
+
           .gallery-trigger {
             font-size: 14px;
           }
@@ -434,20 +575,29 @@ export default function Home() {
             padding: 15px 0;
             font-size: 15px;
             text-align: left;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+
+            border-bottom: 1px solid rgba(
+              255,
+              255,
+              255,
+              0.08
+            );
           }
 
           .gallery-submenu {
             position: static;
             transform: none;
             width: 100%;
+
             margin-top: 8px;
             margin-bottom: 8px;
             padding: 4px 10px;
+
             background: rgba(182,154,106,0.05);
             border: 0;
             border-left: 1px solid var(--gold);
             border-radius: 0 8px 8px 0;
+
             box-shadow: none;
             animation: none;
           }
@@ -474,12 +624,22 @@ export default function Home() {
             width: 100%;
             max-width: 360px;
             padding: 30px 0 0;
-            border-top: 1px solid rgba(182,154,106,0.2);
+
+            border-top: 1px solid rgba(
+              182,
+              154,
+              106,
+              0.2
+            );
           }
 
           .footer-navigation-links {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(
+              2,
+              minmax(0, 1fr)
+            );
+
             width: 100%;
             gap: 18px 28px;
           }
@@ -498,8 +658,29 @@ export default function Home() {
         /* TELEFON MOBIL */
 
         @media (max-width: 768px) {
+          .fixed-brand {
+            top: 4px;
+            left: 16px;
+            width: 106px;
+            height: 76px;
+            padding: 5px;
+          }
+
+          .fixed-brand-image {
+            width: 96px;
+            height: 68px;
+          }
+
+          #acasa .brand-placeholder {
+            width: 106px;
+            height: 76px;
+          }
+
           #acasa.hero {
             min-height: 100svh;
+          }
+
+          #acasa .hero-background::before {
             background-position: center center;
           }
 
@@ -556,24 +737,41 @@ export default function Home() {
 
       `}</style>
 
+      {/* LOGO FIX - TRANSPARENT */}
+
+      <a
+        href="#acasa"
+        className="fixed-brand"
+        aria-label="Domeniul Gruiu Lupului - Înapoi sus"
+        title="Înapoi sus"
+        onClick={(event) => {
+          event.preventDefault();
+          scrollToTop();
+        }}
+      >
+        <Image
+          src="/logo/logo.png"
+          alt="Domeniul Gruiu Lupului"
+          width={132}
+          height={94}
+          className="fixed-brand-image"
+          priority
+        />
+      </a>
+
       {/* HERO */}
 
       <section className="hero" id="acasa">
+        <div
+          className="hero-background"
+          aria-hidden="true"
+        />
+
         <header className="topbar">
-          <a
-            href="#acasa"
-            className="brand"
-            aria-label="Domeniul Gruiu Lupului"
-            onClick={closeMenus}
-          >
-            <Image
-              src="/logo/logo.png"
-              alt="Domeniul Gruiu Lupului"
-              width={80}
-              height={80}
-              className="brand-logo"
-            />
-          </a>
+          <span
+            className="brand-placeholder"
+            aria-hidden="true"
+          />
 
           <nav
             id="navigation"
@@ -629,7 +827,9 @@ export default function Home() {
                       height="18"
                       rx="3"
                     />
+
                     <circle cx="8.5" cy="8.5" r="1.5" />
+
                     <path d="m21 15-5-5L5 21" />
                   </svg>
 
@@ -656,6 +856,7 @@ export default function Home() {
                       height="16"
                       rx="3"
                     />
+
                     <path d="m10 8 6 4-6 4z" />
                   </svg>
 
@@ -820,7 +1021,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CAMERE - CLICK PE FIECARE CAMERA */}
+      {/* CAMERE */}
 
       <section className="preview-section" id="camere">
         <span className="section-label">
