@@ -8,6 +8,7 @@ import Link from "next/link";
 const roomImages = [1, 2, 3, 4];
 
 type Language = "ro" | "en";
+type Dropdown = "gallery" | "attractions" | null;
 
 const translations = {
   ro: {
@@ -16,6 +17,13 @@ const translations = {
     gallery: "Galerie",
     photoGallery: "Galerie foto",
     videoGallery: "Galerie video",
+    attractions: "Atracții",
+    bike: "Bike",
+    hiking: "Drumeții",
+    nearby: "Atracții apropiate",
+    attractionsLabel: "DESCOPERĂ MARAMUREȘUL",
+    attractionsTitle: "Atracții turistice",
+    offers: "Oferte",
     contact: "Contact",
     book: "Rezervă",
     location: "MARAMUREȘ · ROMÂNIA",
@@ -60,6 +68,13 @@ const translations = {
     gallery: "Gallery",
     photoGallery: "Photo gallery",
     videoGallery: "Video gallery",
+    attractions: "Attractions",
+    bike: "Cycling",
+    hiking: "Hiking",
+    nearby: "Nearby attractions",
+    attractionsLabel: "DISCOVER MARAMUREȘ",
+    attractionsTitle: "Tourist attractions",
+    offers: "Offers",
     contact: "Contact",
     book: "Book now",
     location: "MARAMUREȘ · ROMANIA",
@@ -99,16 +114,83 @@ const translations = {
   },
 };
 
+/* PICTOGRAME ATRACTII */
+
+function BikeIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="5" cy="17" r="4" />
+      <circle cx="19" cy="17" r="4" />
+      <path d="M5 17l5-9 5 9H5" />
+      <path d="M10 8h6l3 9" />
+      <path d="M14 4h3l2 5" />
+      <path d="M8 8h4" />
+    </svg>
+  );
+}
+
+function HikingIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2 20L10 6l5 8 3-5 4 11H2z" />
+      <path d="M7 11l3 3 3-3" />
+    </svg>
+  );
+}
+
+function NearbyIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [galleryOpen, setGalleryOpen] = useState(false);
-  const [language, setLanguage] = useState<Language>("ro");
+  const [dropdown, setDropdown] =
+    useState<Dropdown>(null);
+  const [language, setLanguage] =
+    useState<Language>("ro");
 
   const galleryRef = useRef<HTMLDivElement>(null);
+  const attractionsRef = useRef<HTMLDivElement>(null);
+
   const t = translations[language];
 
   function changeLanguage(newLanguage: Language) {
     setLanguage(newLanguage);
+  }
+
+  function toggleDropdown(name: Dropdown) {
+    setDropdown((current) =>
+      current === name ? null : name
+    );
   }
 
   useEffect(() => {
@@ -121,7 +203,7 @@ export default function Home() {
 
   function closeMenus() {
     setMenuOpen(false);
-    setGalleryOpen(false);
+    setDropdown(null);
   }
 
   function scrollToTop() {
@@ -139,23 +221,35 @@ export default function Home() {
 
   useEffect(() => {
     function handleOutsideClick(event: PointerEvent) {
-      if (
-        galleryRef.current &&
-        !galleryRef.current.contains(event.target as Node)
-      ) {
-        setGalleryOpen(false);
+      const target = event.target as Node;
+
+      const insideGallery =
+        galleryRef.current?.contains(target);
+
+      const insideAttractions =
+        attractionsRef.current?.contains(target);
+
+      if (!insideGallery && !insideAttractions) {
+        setDropdown(null);
       }
     }
 
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setGalleryOpen(false);
+        setDropdown(null);
         setMenuOpen(false);
       }
     }
 
-    document.addEventListener("pointerdown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick
+    );
+
+    document.addEventListener(
+      "keydown",
+      handleEscape
+    );
 
     return () => {
       document.removeEventListener(
@@ -174,9 +268,7 @@ export default function Home() {
     <main lang={language}>
       <style>{`
 
-        /* ==========================
-           LOGO FIX - EFECT 3D PREMIUM
-        ========================== */
+        /* LOGO FIX - EFECT 3D */
 
         .fixed-brand {
           position: fixed;
@@ -212,8 +304,6 @@ export default function Home() {
           border: none;
           box-shadow: none;
 
-          /* RELIEF AURIU SI PROFUNZIME */
-
           filter:
             drop-shadow(0 -0.5px 0 rgba(255,244,215,0.65))
             drop-shadow(0.7px 0.8px 0 rgba(125,94,49,0.90))
@@ -246,7 +336,7 @@ export default function Home() {
           pointer-events: none;
         }
 
-        /* HEADER - SELECTOR LIMBA */
+        /* SELECTOR LIMBA */
 
         #acasa .header-actions {
           display: flex;
@@ -400,13 +490,15 @@ export default function Home() {
             0 6px 20px rgba(0,0,0,0.4);
         }
 
-        /* BUTON ORIGINAL */
+        /* BUTON DESCOPERA EXPERIENTA
+           CONTUR INGR0SAT LA 2 PX */
 
         #acasa .discover-button {
           background: rgba(24,33,28,0.25);
           backdrop-filter: blur(5px);
           -webkit-backdrop-filter: blur(5px);
-          border-width: 1px;
+
+          border-width: 2px;
           border-radius: 0;
         }
 
@@ -443,7 +535,10 @@ export default function Home() {
 
         @media (min-width: 769px) {
           #camere .rooms-grid {
-            grid-template-columns: repeat(4, minmax(0,1fr));
+            grid-template-columns: repeat(
+              4,
+              minmax(0,1fr)
+            );
             gap: 24px;
           }
         }
@@ -491,7 +586,7 @@ export default function Home() {
           border-radius: 20px;
         }
 
-        /* MENIU GALERIE */
+        /* MENIURI DROPDOWN */
 
         .gallery-dropdown {
           position: relative;
@@ -541,11 +636,17 @@ export default function Home() {
           background: #202a24;
           border: 1px solid rgba(182,154,106,0.35);
           border-radius: 12px;
+
           box-shadow:
             0 12px 30px rgba(0,0,0,0.25),
             0 4px 10px rgba(0,0,0,0.15);
+
           z-index: 100;
           animation: dropdownFade 0.2s ease both;
+        }
+
+        .attractions-submenu {
+          width: 220px;
         }
 
         .gallery-submenu[hidden] {
@@ -562,7 +663,9 @@ export default function Home() {
           white-space: nowrap;
           text-align: left;
           color: var(--cream);
-          transition: color 0.25s ease, background 0.25s ease;
+          transition:
+            color 0.25s ease,
+            background 0.25s ease;
         }
 
         .navigation .gallery-submenu a:hover {
@@ -590,10 +693,74 @@ export default function Home() {
             opacity: 0;
             margin-top: -6px;
           }
+
           to {
             opacity: 1;
             margin-top: 0;
           }
+        }
+
+        /* SECTIUNEA ATRACTII */
+
+        #atractii {
+          background: #f8f5ef;
+          padding: 100px 24px;
+          text-align: center;
+          scroll-margin-top: 30px;
+        }
+
+        .attractions-grid {
+          display: grid;
+          grid-template-columns: repeat(3,minmax(0,1fr));
+          gap: 24px;
+          width: 100%;
+          max-width: 1200px;
+          margin: 50px auto 0;
+        }
+
+        .attraction-category {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: 200px;
+          padding: 35px 20px;
+          background: transparent;
+          border: 1px solid rgba(182,154,106,0.35);
+          border-radius: 16px;
+          scroll-margin-top: 120px;
+        }
+
+        .attraction-category svg {
+          width: 46px;
+          height: 46px;
+          color: #b69a6a;
+          margin-bottom: 22px;
+        }
+
+        .attraction-category h3 {
+          font-family: var(--font-heading), Georgia, serif;
+          font-size: 28px;
+          font-weight: 500;
+          color: #18211c;
+          margin: 0;
+        }
+
+        /* OFERTE - DOAR IN MENIU */
+
+        .navigation a[aria-disabled="true"],
+        .footer-navigation-links a[aria-disabled="true"] {
+          cursor: default;
+        }
+
+        .navigation a[aria-disabled="true"]::after,
+        .footer-navigation-links a[aria-disabled="true"]::after {
+          display: none;
+        }
+
+        .footer-navigation-links a[aria-disabled="true"]:hover {
+          color: rgba(231,223,208,0.85);
+          transform: none;
         }
 
         /* CONTACT */
@@ -648,7 +815,9 @@ export default function Home() {
           font-size: 14px;
           font-weight: 400;
           letter-spacing: 0.4px;
-          transition: color 0.25s ease, transform 0.25s ease;
+          transition:
+            color 0.25s ease,
+            transform 0.25s ease;
         }
 
         .footer-navigation-links a::after {
@@ -674,6 +843,30 @@ export default function Home() {
         .contact-main {
           grid-column: 2;
           text-align: center;
+        }
+
+        /* SPATIERE HEADER */
+
+        @media (min-width: 861px) {
+          #acasa .navigation {
+            gap: clamp(12px, 1.65vw, 26px);
+          }
+
+          #acasa .navigation > a,
+          #acasa .gallery-trigger {
+            white-space: nowrap;
+          }
+        }
+
+        @media (min-width: 861px) and (max-width: 1200px) {
+          #acasa .navigation {
+            gap: 14px;
+          }
+
+          #acasa .navigation > a,
+          #acasa .gallery-trigger {
+            font-size: 14px;
+          }
         }
 
         /* TABLETA */
@@ -774,7 +967,8 @@ export default function Home() {
             border-bottom: 1px solid rgba(255,255,255,0.08);
           }
 
-          .gallery-submenu {
+          .gallery-submenu,
+          .attractions-submenu {
             position: static;
             transform: none;
             width: 100%;
@@ -897,6 +1091,25 @@ export default function Home() {
             letter-spacing: 3px;
             margin-top: 9px;
           }
+
+          #atractii {
+            padding: 70px 20px;
+          }
+
+          .attractions-grid {
+            grid-template-columns: 1fr;
+            max-width: 420px;
+            gap: 18px;
+            margin-top: 35px;
+          }
+
+          .attraction-category {
+            min-height: 170px;
+          }
+
+          .attraction-category h3 {
+            font-size: 26px;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -906,6 +1119,10 @@ export default function Home() {
           #camere .room-image img,
           #camere .room-name {
             transition: none;
+          }
+
+          .gallery-submenu {
+            animation: none;
           }
 
           #camere .room-card-link:hover .room-image img {
@@ -940,13 +1157,18 @@ export default function Home() {
       {/* HERO */}
 
       <section className="hero" id="acasa">
-        <div className="hero-background" aria-hidden="true" />
+        <div
+          className="hero-background"
+          aria-hidden="true"
+        />
 
         <header className="topbar">
           <span
             className="brand-placeholder"
             aria-hidden="true"
           />
+
+          {/* MENIU PRINCIPAL */}
 
           <nav
             id="navigation"
@@ -961,12 +1183,17 @@ export default function Home() {
               {t.rooms}
             </a>
 
-            <div className="gallery-dropdown" ref={galleryRef}>
+            {/* DROPDOWN GALERIE */}
+
+            <div
+              className="gallery-dropdown"
+              ref={galleryRef}
+            >
               <button
                 type="button"
                 className="gallery-trigger"
-                onClick={() => setGalleryOpen((open) => !open)}
-                aria-expanded={galleryOpen}
+                onClick={() => toggleDropdown("gallery")}
+                aria-expanded={dropdown === "gallery"}
                 aria-controls="gallery-submenu"
               >
                 {t.gallery}
@@ -980,7 +1207,7 @@ export default function Home() {
               <div
                 id="gallery-submenu"
                 className="gallery-submenu"
-                hidden={!galleryOpen}
+                hidden={dropdown !== "gallery"}
               >
                 <Link
                   href="/galerie-foto"
@@ -1002,7 +1229,9 @@ export default function Home() {
                       height="18"
                       rx="3"
                     />
+
                     <circle cx="8.5" cy="8.5" r="1.5" />
+
                     <path d="m21 15-5-5L5 21" />
                   </svg>
 
@@ -1038,6 +1267,70 @@ export default function Home() {
               </div>
             </div>
 
+            {/* DROPDOWN ATRACTII */}
+
+            <div
+              className="gallery-dropdown"
+              ref={attractionsRef}
+            >
+              <button
+                type="button"
+                className="gallery-trigger"
+                onClick={() =>
+                  toggleDropdown("attractions")
+                }
+                aria-expanded={
+                  dropdown === "attractions"
+                }
+                aria-controls="attractions-submenu"
+              >
+                {t.attractions}
+
+                <span
+                  className="gallery-chevron"
+                  aria-hidden="true"
+                />
+              </button>
+
+              <div
+                id="attractions-submenu"
+                className="gallery-submenu attractions-submenu"
+                hidden={dropdown !== "attractions"}
+              >
+                <a
+                  href="#bike"
+                  onClick={closeMenus}
+                >
+                  <BikeIcon />
+                  {t.bike}
+                </a>
+
+                <a
+                  href="#drumetii"
+                  onClick={closeMenus}
+                >
+                  <HikingIcon />
+                  {t.hiking}
+                </a>
+
+                <a
+                  href="#atractii-apropiate"
+                  onClick={closeMenus}
+                >
+                  <NearbyIcon />
+                  {t.nearby}
+                </a>
+              </div>
+            </div>
+
+            {/* OFERTE - PAGINA VIITOARE */}
+
+            <a role="link" aria-disabled="true">
+              {t.offers}
+            </a>
+
+            {/* CONTACT */}
+
             <a href="#contact" onClick={closeMenus}>
               {t.contact}
             </a>
@@ -1070,7 +1363,9 @@ export default function Home() {
                 aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="10" />
+
                 <path d="M2 12h20" />
+
                 <ellipse
                   cx="12"
                   cy="12"
@@ -1125,9 +1420,11 @@ export default function Home() {
             className={`menu-toggle ${menuOpen ? "active" : ""}`}
             onClick={() => {
               setMenuOpen(!menuOpen);
-              setGalleryOpen(false);
+              setDropdown(null);
             }}
-            aria-label={menuOpen ? t.closeMenu : t.openMenu}
+            aria-label={
+              menuOpen ? t.closeMenu : t.openMenu
+            }
             aria-expanded={menuOpen}
             aria-controls="navigation"
           >
@@ -1167,7 +1464,10 @@ export default function Home() {
               {t.subtitle}
             </p>
 
-            <a href="#despre" className="discover-button">
+            <a
+              href="#despre"
+              className="discover-button"
+            >
               {t.discover}
             </a>
 
@@ -1221,7 +1521,10 @@ export default function Home() {
 
         <div className="rooms-grid">
           {roomImages.map((number) => (
-            <article className="room-card" key={number}>
+            <article
+              className="room-card"
+              key={number}
+            >
               <Link
                 href={`/camere/${number}`}
                 className="room-card-link"
@@ -1245,6 +1548,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SECTIUNEA ATRACTII */}
+
+      <section
+        className="intro-section"
+        id="atractii"
+      >
+        <span className="section-label">
+          {t.attractionsLabel}
+        </span>
+
+        <div className="gold-line gold-line-dark" />
+
+        <h2>{t.attractionsTitle}</h2>
+
+        <div className="attractions-grid">
+          <article
+            className="attraction-category"
+            id="bike"
+          >
+            <BikeIcon />
+
+            <h3>{t.bike}</h3>
+          </article>
+
+          <article
+            className="attraction-category"
+            id="drumetii"
+          >
+            <HikingIcon />
+
+            <h3>{t.hiking}</h3>
+          </article>
+
+          <article
+            className="attraction-category"
+            id="atractii-apropiate"
+          >
+            <NearbyIcon />
+
+            <h3>{t.nearby}</h3>
+          </article>
+        </div>
+      </section>
+
       {/* CONTACT */}
 
       <section className="contact-section" id="contact">
@@ -1260,9 +1607,13 @@ export default function Home() {
             <div className="footer-navigation-line" />
 
             <div className="footer-navigation-links">
-              <a href="#despre">{t.about}</a>
+              <a href="#despre">
+                {t.about}
+              </a>
 
-              <a href="#camere">{t.rooms}</a>
+              <a href="#camere">
+                {t.rooms}
+              </a>
 
               <Link href="/galerie-foto">
                 {t.photoGallery}
@@ -1272,9 +1623,21 @@ export default function Home() {
                 {t.videoGallery}
               </Link>
 
-              <a href="#contact">{t.contact}</a>
+              <a href="#atractii">
+                {t.attractions}
+              </a>
 
-              <a href="#contact">{t.book}</a>
+              <a role="link" aria-disabled="true">
+                {t.offers}
+              </a>
+
+              <a href="#contact">
+                {t.contact}
+              </a>
+
+              <a href="#contact">
+                {t.book}
+              </a>
             </div>
           </nav>
 
