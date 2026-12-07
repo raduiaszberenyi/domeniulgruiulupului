@@ -102,13 +102,9 @@ const translations = {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [galleryOpen, setGalleryOpen] = useState(false);
-
-  /* LIMBA IMPLICITA ESTE INTOTDEAUNA ROMANA */
-
   const [language, setLanguage] = useState<Language>("ro");
 
   const galleryRef = useRef<HTMLDivElement>(null);
-
   const t = translations[language];
 
   function changeLanguage(newLanguage: Language) {
@@ -158,15 +154,8 @@ export default function Home() {
       }
     }
 
-    document.addEventListener(
-      "pointerdown",
-      handleOutsideClick
-    );
-
-    document.addEventListener(
-      "keydown",
-      handleEscape
-    );
+    document.addEventListener("pointerdown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
 
     return () => {
       document.removeEventListener(
@@ -185,22 +174,31 @@ export default function Home() {
     <main lang={language}>
       <style>{`
 
-        /* LOGO FIX SI TRANSPARENT */
+        /* ==========================
+           LOGO FIX - EFECT 3D PREMIUM
+        ========================== */
 
         .fixed-brand {
           position: fixed;
           top: 8px;
-          left: max(24px, calc((100% - 1320px) / 2 + 20px));
+          left: max(
+            24px,
+            calc((100% - 1320px) / 2 + 20px)
+          );
           z-index: 1000;
+
           display: flex;
           align-items: center;
           justify-content: center;
+
           width: 144px;
           height: 100px;
           padding: 6px;
+
           background: transparent;
           border: none;
           box-shadow: none;
+
           text-decoration: none;
           cursor: pointer;
         }
@@ -209,10 +207,20 @@ export default function Home() {
           width: 132px;
           height: 94px;
           object-fit: contain;
+
           background: transparent;
           border: none;
           box-shadow: none;
-          filter: none;
+
+          /* RELIEF AURIU SI PROFUNZIME */
+
+          filter:
+            drop-shadow(0 -0.5px 0 rgba(255,244,215,0.65))
+            drop-shadow(0.7px 0.8px 0 rgba(125,94,49,0.90))
+            drop-shadow(0.5px 0.8px 0 rgba(82,59,28,0.70))
+            drop-shadow(1px 2px 2px rgba(0,0,0,0.35))
+            drop-shadow(0 3px 4px rgba(0,0,0,0.20));
+
           transform: none;
           animation: none;
         }
@@ -224,7 +232,6 @@ export default function Home() {
 
         .fixed-brand:hover .fixed-brand-image {
           transform: none;
-          filter: none;
         }
 
         .fixed-brand:focus-visible {
@@ -583,7 +590,6 @@ export default function Home() {
             opacity: 0;
             margin-top: -6px;
           }
-
           to {
             opacity: 1;
             margin-top: 0;
@@ -909,7 +915,7 @@ export default function Home() {
 
       `}</style>
 
-      {/* LOGO FIX TRANSPARENT */}
+      {/* LOGO FIX - EFECT 3D */}
 
       <a
         href="#acasa"
@@ -941,8 +947,6 @@ export default function Home() {
             className="brand-placeholder"
             aria-hidden="true"
           />
-
-          {/* MENIU PRINCIPAL */}
 
           <nav
             id="navigation"
@@ -1025,6 +1029,7 @@ export default function Home() {
                       height="16"
                       rx="3"
                     />
+
                     <path d="m10 8 6 4-6 4z" />
                   </svg>
 
@@ -1046,7 +1051,7 @@ export default function Home() {
             </a>
           </nav>
 
-          {/* ICONITA GLOB + EN / RO + REZERVA */}
+          {/* SELECTOR EN / RO */}
 
           <div className="header-actions">
             <div
@@ -1145,8 +1150,6 @@ export default function Home() {
             </span>
 
             <div className="gold-line" />
-
-            {/* NUMELE RAMANE IN ROMANA */}
 
             <h1 lang="ro" translate="no">
               <span className="hero-domain">
