@@ -50,8 +50,16 @@ const translations = {
     explore: "Explorează",
     welcome: "TE AȘTEPTĂM",
     country: "Maramureș, România",
-    contactInfo:
-      "Informațiile pentru rezervări și contact vor fi adăugate aici.",
+    contactLocation: "Bocicoiel, Maramureș, România",
+    phone: "Telefon",
+    email: "E-mail",
+    howToGet: "Cum ajungi",
+    directions: "Indicații de orientare",
+    mapPreview: "Hartă ilustrativă",
+    comingSoon: "În curând",
+    whatsappTitle: "Scrie-ne pe WhatsApp",
+    whatsappPending: "Numărul de WhatsApp va fi disponibil în curând.",
+    closeChat: "Închide fereastra",
     rights: "Toate drepturile rezervate.",
     backTop: "Înapoi sus",
     scrollDown: "Derulează în jos",
@@ -101,8 +109,16 @@ const translations = {
     explore: "Explore",
     welcome: "WE LOOK FORWARD TO WELCOMING YOU",
     country: "Maramureș, Romania",
-    contactInfo:
-      "Booking and contact information will be added here.",
+    contactLocation: "Bocicoiel, Maramureș, Romania",
+    phone: "Phone",
+    email: "Email",
+    howToGet: "How to get here",
+    directions: "Get directions",
+    mapPreview: "Illustrative map",
+    comingSoon: "Coming soon",
+    whatsappTitle: "Chat with us on WhatsApp",
+    whatsappPending: "Our WhatsApp number will be available soon.",
+    closeChat: "Close window",
     rights: "All rights reserved.",
     backTop: "Back to top",
     scrollDown: "Scroll down",
@@ -114,11 +130,48 @@ const translations = {
   },
 };
 
-/* PICTOGRAME ATRACTII */
+/* PICTOGRAME SITE */
 
-function BikeIcon() {
+type IconName =
+  | "bike"
+  | "hiking"
+  | "pin"
+  | "photo"
+  | "video"
+  | "globe"
+  | "phone"
+  | "mail"
+  | "whatsapp"
+  | "facebook"
+  | "instagram"
+  | "arrow"
+  | "close";
+
+function SiteIcon({
+  name,
+  className,
+}: {
+  name: IconName;
+  className?: string;
+}) {
+  if (name === "whatsapp") {
+    return (
+      <svg
+        className={className}
+        viewBox="0 0 32 32"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M16 3A13 13 0 0 0 4.7 22.4L3 29l6.8-1.8A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-4 .9 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Z" />
+
+        <path d="M11.3 9.5c-.5-.1-.9.1-1.2.5-1.4 1.5-1.2 3.5.2 5.9 1.8 3.1 4.6 5.2 8 6.1 2.1.5 4-.5 4.3-2 .1-.5.1-.7-.3-.9l-3.1-1.5c-.4-.2-.7-.2-1 .2l-1.1 1.3c-.2.2-.5.2-.9 0-2.1-1-3.8-2.6-4.8-4.7-.2-.3-.1-.6.1-.8l.9-1c.3-.3.3-.6.1-.9l-1.2-2.9Z" />
+      </svg>
+    );
+  }
+
   return (
     <svg
+      className={className}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -127,46 +180,87 @@ function BikeIcon() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="5" cy="17" r="4" />
-      <circle cx="19" cy="17" r="4" />
-      <path d="M5 17l5-9 5 9H5" />
-      <path d="M10 8h6l3 9" />
-      <path d="M14 4h3l2 5" />
-      <path d="M8 8h4" />
-    </svg>
-  );
-}
+      {name === "bike" && (
+        <>
+          <circle cx="5" cy="17" r="4" />
+          <circle cx="19" cy="17" r="4" />
+          <path d="M5 17l5-9 5 9H5M10 8h6l3 9M14 4h3l2 5M8 8h4" />
+        </>
+      )}
 
-function HikingIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M2 20L10 6l5 8 3-5 4 11H2z" />
-      <path d="M7 11l3 3 3-3" />
-    </svg>
-  );
-}
+      {name === "hiking" && (
+        <>
+          <path d="M2 20L10 6l5 8 3-5 4 11H2z" />
+          <path d="M7 11l3 3 3-3" />
+        </>
+      )}
 
-function NearbyIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z" />
-      <circle cx="12" cy="10" r="2.5" />
+      {name === "pin" && (
+        <>
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </>
+      )}
+
+      {name === "photo" && (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <path d="m21 15-5-5L5 21" />
+        </>
+      )}
+
+      {name === "video" && (
+        <>
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="m10 8 6 4-6 4z" />
+        </>
+      )}
+
+      {name === "globe" && (
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M2 12h20" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+        </>
+      )}
+
+      {name === "phone" && (
+        <path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2-2-5Z" />
+      )}
+
+      {name === "mail" && (
+        <>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </>
+      )}
+
+      {name === "facebook" && (
+        <path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8" />
+      )}
+
+      {name === "instagram" && (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle
+            cx="17.5"
+            cy="6.5"
+            r=".8"
+            fill="currentColor"
+            stroke="none"
+          />
+        </>
+      )}
+
+      {name === "arrow" && (
+        <path d="M5 19 19 5M8 5h11v11" />
+      )}
+
+      {name === "close" && (
+        <path d="m6 6 12 12M18 6 6 18" />
+      )}
     </svg>
   );
 }
@@ -177,9 +271,11 @@ export default function Home() {
     useState<Dropdown>(null);
   const [language, setLanguage] =
     useState<Language>("ro");
+  const [chatOpen, setChatOpen] = useState(false);
 
   const galleryRef = useRef<HTMLDivElement>(null);
   const attractionsRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
 
   const t = translations[language];
 
@@ -192,14 +288,6 @@ export default function Home() {
       current === name ? null : name
     );
   }
-
-  useEffect(() => {
-    document.documentElement.lang = language;
-
-    return () => {
-      document.documentElement.lang = "ro";
-    };
-  }, [language]);
 
   function closeMenus() {
     setMenuOpen(false);
@@ -220,17 +308,26 @@ export default function Home() {
   }
 
   useEffect(() => {
+    document.documentElement.lang = language;
+
+    return () => {
+      document.documentElement.lang = "ro";
+    };
+  }, [language]);
+
+  useEffect(() => {
     function handleOutsideClick(event: PointerEvent) {
       const target = event.target as Node;
 
-      const insideGallery =
-        galleryRef.current?.contains(target);
-
-      const insideAttractions =
-        attractionsRef.current?.contains(target);
-
-      if (!insideGallery && !insideAttractions) {
+      if (
+        !galleryRef.current?.contains(target) &&
+        !attractionsRef.current?.contains(target)
+      ) {
         setDropdown(null);
+      }
+
+      if (!chatRef.current?.contains(target)) {
+        setChatOpen(false);
       }
     }
 
@@ -238,6 +335,7 @@ export default function Home() {
       if (event.key === "Escape") {
         setDropdown(null);
         setMenuOpen(false);
+        setChatOpen(false);
       }
     }
 
@@ -367,20 +465,26 @@ export default function Home() {
 
         #acasa .language-button {
           appearance: none;
+
           display: inline-flex;
           align-items: center;
           justify-content: center;
+
           min-height: 36px;
           padding: 4px 2px;
+
           border: none;
           background: transparent;
           box-shadow: none;
+
           font-family: inherit;
           font-size: 13px;
           font-weight: 400;
           letter-spacing: 0.6px;
+
           color: rgba(231,223,208,0.65);
           cursor: pointer;
+
           transition: color 0.25s ease;
         }
 
@@ -463,6 +567,7 @@ export default function Home() {
           flex-direction: column;
           align-items: center;
           justify-content: center;
+
           width: min(1320px, calc(100% - 32px));
           padding: 90px 20px;
           text-align: center;
@@ -490,8 +595,7 @@ export default function Home() {
             0 6px 20px rgba(0,0,0,0.4);
         }
 
-        /* BUTON DESCOPERA EXPERIENTA
-           CONTUR INGR0SAT LA 2 PX */
+        /* BUTON DESCOPERA EXPERIENTA */
 
         #acasa .discover-button {
           background: rgba(24,33,28,0.25);
@@ -507,12 +611,11 @@ export default function Home() {
           color: var(--forest);
         }
 
-        /* LOCALIZARE */
-
         #acasa .eyebrow {
           color: #000000;
           font-size: 24px;
           font-weight: 700;
+
           text-shadow:
             0 1px 2px rgba(0,0,0,0.22),
             0 3px 6px rgba(0,0,0,0.12);
@@ -526,6 +629,7 @@ export default function Home() {
           letter-spacing: 5px;
           color: #000000;
           text-transform: uppercase;
+
           text-shadow:
             0 1px 2px rgba(0,0,0,0.22),
             0 3px 6px rgba(0,0,0,0.12);
@@ -597,9 +701,11 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           gap: 8px;
+
           padding: 0;
           border: 0;
           background: transparent;
+
           color: rgba(248,245,239,0.92);
           font-family: inherit;
           font-size: 15px;
@@ -631,8 +737,10 @@ export default function Home() {
           top: calc(100% + 20px);
           left: 50%;
           transform: translateX(-50%);
+
           width: 195px;
           padding: 8px;
+
           background: #202a24;
           border: 1px solid rgba(182,154,106,0.35);
           border-radius: 12px;
@@ -657,12 +765,15 @@ export default function Home() {
           display: flex;
           align-items: center;
           gap: 12px;
+
           padding: 14px 12px;
           border-radius: 6px;
+
           font-size: 14px;
           white-space: nowrap;
           text-align: left;
           color: var(--cream);
+
           transition:
             color 0.25s ease,
             background 0.25s ease;
@@ -700,7 +811,7 @@ export default function Home() {
           }
         }
 
-        /* SECTIUNEA ATRACTII */
+        /* ATRACTII */
 
         #atractii {
           background: #f8f5ef;
@@ -763,93 +874,376 @@ export default function Home() {
           transform: none;
         }
 
-        /* CONTACT */
+        /* ==========================
+           CONTACT - DESIGN NOU
+        ========================== */
 
-        .contact-layout {
-          width: 100%;
-          max-width: 1320px;
-          margin: 0 auto;
-          display: grid;
-          grid-template-columns:
-            minmax(150px,1fr)
-            minmax(0,3fr)
-            minmax(150px,1fr);
-          align-items: center;
-          gap: 30px;
+        #contact.contact-section {
+          background: #18211c;
+          color: #e7dfd0;
+          padding: 85px 32px 65px;
         }
 
-        .footer-navigation {
+        #contact .contact-heading {
+          text-align: center;
+          max-width: 1000px;
+          margin: 0 auto 54px;
+        }
+
+        #contact .contact-heading .section-label {
+          color: #d4c4a6;
+        }
+
+        #contact .contact-heading h2 {
+          margin: 20px 0 0;
+          color: #e7dfd0;
+        }
+
+        #contact .contact-layout {
+          width: 100%;
+          max-width: 1200px;
+          margin: 0 auto;
+          display: grid;
+
+          grid-template-columns:
+            minmax(0,0.85fr)
+            minmax(0,1.15fr)
+            minmax(0,1.15fr);
+
+          align-items: start;
+          gap: 48px;
+          text-align: left;
+        }
+
+        #contact .footer-navigation,
+        #contact .contact-main,
+        #contact .contact-map {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
+          min-width: 0;
           text-align: left;
+        }
+
+        #contact .contact-main {
+          grid-column: auto;
+        }
+
+        #contact .footer-navigation {
           padding-left: 12px;
         }
 
-        .footer-navigation-title {
-          color: var(--gold-soft);
-          font-size: 11px;
+        #contact .footer-navigation-title {
+          color: #d4c4a6;
+          font-size: 12px;
           font-weight: 600;
-          letter-spacing: 3px;
+          letter-spacing: 2.5px;
           text-transform: uppercase;
+          line-height: 1.5;
         }
 
-        .footer-navigation-line {
+        #contact .footer-navigation-line {
           width: 35px;
           height: 1px;
-          background: var(--gold);
-          margin: 18px 0 20px;
+          background: #b69a6a;
+          margin: 16px 0 24px;
         }
 
-        .footer-navigation-links {
+        #contact .footer-navigation-links {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
           gap: 15px;
         }
 
-        .footer-navigation-links a {
+        #contact .footer-navigation-links a {
           position: relative;
           display: inline-block;
+
           color: rgba(231,223,208,0.85);
           font-size: 14px;
           font-weight: 400;
           letter-spacing: 0.4px;
+
           transition:
             color 0.25s ease,
             transform 0.25s ease;
+
+          text-decoration: none;
         }
 
-        .footer-navigation-links a::after {
+        #contact .footer-navigation-links a::after {
           content: "";
           position: absolute;
           bottom: -5px;
           left: 0;
           width: 0;
           height: 1px;
-          background: var(--gold);
+          background: #b69a6a;
           transition: width 0.25s ease;
         }
 
-        .footer-navigation-links a:hover {
-          color: var(--gold-soft);
+        #contact .footer-navigation-links a:not(
+          [aria-disabled="true"]
+        ):hover {
+          color: #d4c4a6;
           transform: translateX(4px);
         }
 
-        .footer-navigation-links a:hover::after {
+        #contact .footer-navigation-links a:not(
+          [aria-disabled="true"]
+        ):hover::after {
           width: 100%;
         }
 
-        .contact-main {
-          grid-column: 2;
-          text-align: center;
+        /* DATE DE CONTACT */
+
+        #contact .contact-details {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 20px;
+          width: 100%;
         }
 
-        /* SPATIERE HEADER */
+        #contact .contact-detail {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          color: #e7dfd0;
+          font-size: 14px;
+          line-height: 1.65;
+        }
+
+        #contact .contact-detail svg {
+          width: 22px;
+          height: 22px;
+          flex: 0 0 22px;
+          color: #b69a6a;
+        }
+
+        #contact .contact-detail-label {
+          display: block;
+        }
+
+        #contact .contact-placeholder {
+          display: block;
+          font-size: 12px;
+          line-height: 1.5;
+          color: #c1b6a2;
+          margin-top: 3px;
+        }
+
+        /* FACEBOOK SI INSTAGRAM */
+
+        #contact .social-links {
+          display: flex;
+          gap: 12px;
+          margin-top: 28px;
+        }
+
+        #contact .social-placeholder {
+          width: 42px;
+          height: 42px;
+
+          display: grid;
+          place-items: center;
+
+          border: 1px solid rgba(182,154,106,0.45);
+          border-radius: 50%;
+
+          color: #d4c4a6;
+          background: transparent;
+        }
+
+        #contact .social-placeholder svg {
+          width: 20px;
+          height: 20px;
+        }
+
+        /* HARTA PROVIZORIE */
+
+        #contact .map-preview {
+          width: 100%;
+          overflow: hidden;
+          border: 1px solid rgba(182,154,106,0.55);
+          border-radius: 8px;
+          background: #d5ddc8;
+        }
+
+        #contact .map-preview svg {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+
+        #contact .map-caption {
+          font-size: 11px;
+          color: #c1b6a2;
+          line-height: 1.5;
+          margin: 8px 0 16px;
+        }
+
+        #contact .directions-placeholder {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+
+          width: 100%;
+          min-height: 44px;
+          padding: 10px 12px;
+
+          border: 1px solid #b69a6a;
+          background: transparent;
+          color: #e7dfd0;
+
+          font-family: inherit;
+          font-size: 13px;
+
+          cursor: default;
+          opacity: 1;
+          border-radius: 0;
+        }
+
+        #contact .directions-placeholder svg {
+          width: 15px;
+          height: 15px;
+        }
+
+        /* ==========================
+           WHATSAPP - BUTON FIX
+        ========================== */
+
+        .whatsapp-widget {
+          position: fixed;
+
+          right: max(
+            24px,
+            env(safe-area-inset-right,0px)
+          );
+
+          bottom: calc(
+            24px + env(safe-area-inset-bottom,0px)
+          );
+
+          z-index: 1100;
+
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 14px;
+        }
+
+        .whatsapp-floating {
+          appearance: none;
+
+          display: grid;
+          place-items: center;
+
+          width: 60px;
+          height: 60px;
+          padding: 0;
+
+          border: 1px solid rgba(255,255,255,0.75);
+          border-radius: 50%;
+
+          background: #25D366;
+          color: #103c24;
+
+          box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+
+          cursor: pointer;
+
+          transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+        }
+
+        .whatsapp-floating svg {
+          width: 35px;
+          height: 35px;
+        }
+
+        .whatsapp-floating:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 9px 28px rgba(0,0,0,0.3);
+        }
+
+        .whatsapp-floating:focus-visible,
+        .whatsapp-close:focus-visible {
+          outline: 2px solid #FBE5BF;
+          outline-offset: 4px;
+        }
+
+        /* FEREASTRA WHATSAPP */
+
+        .whatsapp-panel {
+          width: min(310px,calc(100vw - 48px));
+          border: 1px solid rgba(182,154,106,0.6);
+          border-radius: 14px;
+
+          overflow: hidden;
+
+          background: #f8f5ef;
+          color: #18211c;
+
+          box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+        }
+
+        .whatsapp-panel-head {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 15px;
+
+          background: #18211c;
+          color: #e7dfd0;
+          text-align: left;
+        }
+
+        .whatsapp-panel-head > svg {
+          width: 24px;
+          height: 24px;
+          flex-shrink: 0;
+          color: #25D366;
+        }
+
+        .whatsapp-panel-head strong {
+          font-size: 13px;
+          line-height: 1.5;
+          flex: 1;
+        }
+
+        .whatsapp-close {
+          display: grid;
+          place-items: center;
+
+          border: 0;
+          background: transparent;
+          color: #e7dfd0;
+
+          padding: 4px;
+          cursor: pointer;
+        }
+
+        .whatsapp-close svg {
+          width: 20px;
+          height: 20px;
+        }
+
+        .whatsapp-panel-body {
+          padding: 20px;
+          font-size: 14px;
+          line-height: 1.65;
+          text-align: left;
+        }
+
+        /* HEADER RESPONSIVE */
 
         @media (min-width: 861px) {
           #acasa .navigation {
-            gap: clamp(12px, 1.65vw, 26px);
+            gap: clamp(12px,1.65vw,26px);
           }
 
           #acasa .navigation > a,
@@ -909,11 +1303,11 @@ export default function Home() {
             font-size: 14px;
           }
 
-          .contact-layout {
-            gap: 20px;
+          #contact .contact-layout {
+            gap: 28px;
           }
 
-          .footer-navigation {
+          #contact .footer-navigation {
             padding-left: 0;
           }
         }
@@ -988,40 +1382,42 @@ export default function Home() {
             font-size: 14px;
           }
 
-          .contact-layout {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 45px;
+          #contact .contact-layout {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 36px;
+            max-width: 680px;
           }
 
-          .contact-main {
+          #contact .contact-main {
             order: 1;
-            width: 100%;
           }
 
-          .footer-navigation {
+          #contact .contact-map {
             order: 2;
+          }
+
+          #contact .footer-navigation {
+            order: 3;
+            grid-column: 1 / -1;
             width: 100%;
-            max-width: 360px;
-            padding: 30px 0 0;
+            padding: 28px 0 0;
             border-top: 1px solid rgba(182,154,106,0.2);
           }
 
-          .footer-navigation-links {
+          #contact .footer-navigation-links {
             display: grid;
             grid-template-columns: repeat(2,minmax(0,1fr));
             width: 100%;
             gap: 18px 28px;
           }
 
-          .footer-navigation-links a {
-            font-size: 14px;
+          #contact .footer-navigation-links a {
             justify-self: start;
             padding: 5px 0;
           }
 
-          .footer-navigation-links a:hover {
+          #contact .footer-navigation-links a:hover {
             transform: none;
           }
         }
@@ -1110,6 +1506,51 @@ export default function Home() {
           .attraction-category h3 {
             font-size: 26px;
           }
+
+          #contact.contact-section {
+            padding: 65px 24px 55px;
+          }
+
+          #contact .contact-heading {
+            margin-bottom: 38px;
+          }
+
+          .whatsapp-widget {
+            right: max(
+              16px,
+              env(safe-area-inset-right,0px)
+            );
+
+            bottom: calc(
+              16px + env(safe-area-inset-bottom,0px)
+            );
+          }
+
+          .whatsapp-floating {
+            width: 54px;
+            height: 54px;
+          }
+
+          .whatsapp-floating svg {
+            width: 31px;
+            height: 31px;
+          }
+
+          .footer {
+            padding-bottom: 85px;
+          }
+        }
+
+        @media (max-width: 540px) {
+          #contact .contact-layout {
+            grid-template-columns: 1fr;
+            max-width: 400px;
+            gap: 35px;
+          }
+
+          #contact .footer-navigation {
+            grid-column: auto;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1117,7 +1558,8 @@ export default function Home() {
           .footer-navigation-links a,
           .footer-navigation-links a::after,
           #camere .room-image img,
-          #camere .room-name {
+          #camere .room-name,
+          .whatsapp-floating {
             transition: none;
           }
 
@@ -1125,7 +1567,8 @@ export default function Home() {
             animation: none;
           }
 
-          #camere .room-card-link:hover .room-image img {
+          #camere .room-card-link:hover .room-image img,
+          .whatsapp-floating:hover {
             transform: none;
           }
         }
@@ -1213,27 +1656,7 @@ export default function Home() {
                   href="/galerie-foto"
                   onClick={closeMenus}
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="3"
-                      width="18"
-                      height="18"
-                      rx="3"
-                    />
-
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
+                  <SiteIcon name="photo" />
 
                   {t.photoGallery}
                 </Link>
@@ -1242,25 +1665,7 @@ export default function Home() {
                   href="/galerie-video"
                   onClick={closeMenus}
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="4"
-                      width="18"
-                      height="16"
-                      rx="3"
-                    />
-
-                    <path d="m10 8 6 4-6 4z" />
-                  </svg>
+                  <SiteIcon name="video" />
 
                   {t.videoGallery}
                 </Link>
@@ -1301,7 +1706,8 @@ export default function Home() {
                   href="#bike"
                   onClick={closeMenus}
                 >
-                  <BikeIcon />
+                  <SiteIcon name="bike" />
+
                   {t.bike}
                 </a>
 
@@ -1309,7 +1715,8 @@ export default function Home() {
                   href="#drumetii"
                   onClick={closeMenus}
                 >
-                  <HikingIcon />
+                  <SiteIcon name="hiking" />
+
                   {t.hiking}
                 </a>
 
@@ -1317,13 +1724,14 @@ export default function Home() {
                   href="#atractii-apropiate"
                   onClick={closeMenus}
                 >
-                  <NearbyIcon />
+                  <SiteIcon name="pin" />
+
                   {t.nearby}
                 </a>
               </div>
             </div>
 
-            {/* OFERTE - PAGINA VIITOARE */}
+            {/* OFERTE */}
 
             <a role="link" aria-disabled="true">
               {t.offers}
@@ -1352,27 +1760,10 @@ export default function Home() {
               role="group"
               aria-label={t.language}
             >
-              <svg
+              <SiteIcon
+                name="globe"
                 className="language-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10" />
-
-                <path d="M2 12h20" />
-
-                <ellipse
-                  cx="12"
-                  cy="12"
-                  rx="4.5"
-                  ry="10"
-                />
-              </svg>
+              />
 
               <button
                 type="button"
@@ -1548,7 +1939,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTIUNEA ATRACTII */}
+      {/* ATRACTII */}
 
       <section
         className="intro-section"
@@ -1567,7 +1958,7 @@ export default function Home() {
             className="attraction-category"
             id="bike"
           >
-            <BikeIcon />
+            <SiteIcon name="bike" />
 
             <h3>{t.bike}</h3>
           </article>
@@ -1576,7 +1967,7 @@ export default function Home() {
             className="attraction-category"
             id="drumetii"
           >
-            <HikingIcon />
+            <SiteIcon name="hiking" />
 
             <h3>{t.hiking}</h3>
           </article>
@@ -1585,17 +1976,37 @@ export default function Home() {
             className="attraction-category"
             id="atractii-apropiate"
           >
-            <NearbyIcon />
+            <SiteIcon name="pin" />
 
             <h3>{t.nearby}</h3>
           </article>
         </div>
       </section>
 
-      {/* CONTACT */}
+      {/* ==========================
+          CONTACT - DESIGN NOU
+      ========================== */}
 
       <section className="contact-section" id="contact">
+
+        {/* TITLU CONTACT */}
+
+        <div className="contact-heading">
+          <span className="section-label">
+            {t.welcome}
+          </span>
+
+          <div className="gold-line" />
+
+          <h2 lang="ro" translate="no">
+            Domeniul Gruiu Lupului
+          </h2>
+        </div>
+
         <div className="contact-layout">
+
+          {/* COLOANA STANGA - NAVIGARE */}
+
           <nav
             className="footer-navigation"
             aria-label={t.secondaryNavigation}
@@ -1641,18 +2052,187 @@ export default function Home() {
             </div>
           </nav>
 
+          {/* COLOANA CENTRALA - CONTACT */}
+
           <div className="contact-main">
-            <span className="section-label">
-              {t.welcome}
-            </span>
+            <h3 className="footer-navigation-title">
+              {t.contact}
+            </h3>
 
-            <h2 lang="ro" translate="no">
-              Domeniul Gruiu Lupului
-            </h2>
+            <div className="footer-navigation-line" />
 
-            <p>{t.country}</p>
+            <div className="contact-details">
 
-            <p>{t.contactInfo}</p>
+              {/* LOCATIE */}
+
+              <div className="contact-detail">
+                <SiteIcon name="pin" />
+
+                <span>
+                  {t.contactLocation}
+                </span>
+              </div>
+
+              {/* TELEFON */}
+
+              <div className="contact-detail">
+                <SiteIcon name="phone" />
+
+                <div>
+                  <span className="contact-detail-label">
+                    {t.phone}
+                  </span>
+
+                  <span className="contact-placeholder">
+                    {t.comingSoon}
+                  </span>
+                </div>
+              </div>
+
+              {/* EMAIL */}
+
+              <div className="contact-detail">
+                <SiteIcon name="mail" />
+
+                <div>
+                  <span className="contact-detail-label">
+                    {t.email}
+                  </span>
+
+                  <span className="contact-placeholder">
+                    {t.comingSoon}
+                  </span>
+                </div>
+              </div>
+
+              {/* WHATSAPP */}
+
+              <div className="contact-detail">
+                <SiteIcon name="whatsapp" />
+
+                <div>
+                  <span className="contact-detail-label">
+                    WhatsApp
+                  </span>
+
+                  <span className="contact-placeholder">
+                    {t.comingSoon}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* SOCIAL MEDIA */}
+
+            <div className="social-links">
+              <button
+                type="button"
+                disabled
+                className="social-placeholder"
+                aria-label={`Facebook — ${t.comingSoon}`}
+                title={`Facebook — ${t.comingSoon}`}
+              >
+                <SiteIcon name="facebook" />
+              </button>
+
+              <button
+                type="button"
+                disabled
+                className="social-placeholder"
+                aria-label={`Instagram — ${t.comingSoon}`}
+                title={`Instagram — ${t.comingSoon}`}
+              >
+                <SiteIcon name="instagram" />
+              </button>
+            </div>
+          </div>
+
+          {/* COLOANA DREAPTA - HARTA */}
+
+          <div className="contact-map">
+            <h3 className="footer-navigation-title">
+              {t.howToGet}
+            </h3>
+
+            <div className="footer-navigation-line" />
+
+            <div className="map-preview">
+              <svg
+                viewBox="0 0 360 245"
+                role="img"
+                aria-label={t.mapPreview}
+              >
+                <rect
+                  width="360"
+                  height="245"
+                  fill="#d5ddc8"
+                />
+
+                <path
+                  d="M0 35L62 0 126 36 105 93 0 120ZM245 0H360V122L288 105ZM0 198L85 150 142 245H0ZM238 185L360 135V245H269Z"
+                  fill="#aebf9f"
+                />
+
+                <path
+                  d="M-20 174Q92 82 182 139T380 65M148 -15Q205 70 182 139T210 260"
+                  stroke="#bca986"
+                  strokeWidth="15"
+                  fill="none"
+                />
+
+                <path
+                  d="M-20 174Q92 82 182 139T380 65M148 -15Q205 70 182 139T210 260"
+                  stroke="#f8f2e7"
+                  strokeWidth="12"
+                  fill="none"
+                />
+
+                <path
+                  d="M182 43C146 43 144 81 182 124C220 81 218 43 182 43Z"
+                  fill="#8b6941"
+                />
+
+                <circle
+                  cx="182"
+                  cy="68"
+                  r="11"
+                  fill="#fbe5bf"
+                />
+
+                <rect
+                  x="108"
+                  y="153"
+                  width="148"
+                  height="30"
+                  rx="4"
+                  fill="#faf7ec"
+                />
+
+                <text
+                  x="182"
+                  y="173"
+                  textAnchor="middle"
+                  fontSize="15"
+                  fill="#18211c"
+                >
+                  Bocicoiel
+                </text>
+              </svg>
+            </div>
+
+            <p className="map-caption">
+              {t.mapPreview} · {t.comingSoon}
+            </p>
+
+            <button
+              type="button"
+              className="directions-placeholder"
+              disabled
+            >
+              <SiteIcon name="arrow" />
+
+              {t.directions}
+            </button>
           </div>
         </div>
       </section>
@@ -1668,6 +2248,61 @@ export default function Home() {
           . {t.rights}
         </p>
       </footer>
+
+      {/* ==========================
+          WHATSAPP - BUTON PLUTITOR
+      ========================== */}
+
+      <div
+        className="whatsapp-widget"
+        ref={chatRef}
+      >
+        {chatOpen && (
+          <div
+            id="whatsapp-preview"
+            className="whatsapp-panel"
+            role="region"
+            aria-label={t.whatsappTitle}
+          >
+            <div className="whatsapp-panel-head">
+              <SiteIcon name="whatsapp" />
+
+              <strong>
+                {t.whatsappTitle}
+              </strong>
+
+              <button
+                type="button"
+                className="whatsapp-close"
+                onClick={() => setChatOpen(false)}
+                aria-label={t.closeChat}
+              >
+                <SiteIcon name="close" />
+              </button>
+            </div>
+
+            <div className="whatsapp-panel-body">
+              {t.whatsappPending}
+            </div>
+          </div>
+        )}
+
+        <button
+          type="button"
+          className="whatsapp-floating"
+          onClick={() =>
+            setChatOpen((open) => !open)
+          }
+          aria-label={t.whatsappTitle}
+          title={t.whatsappTitle}
+          aria-expanded={chatOpen}
+          aria-controls={
+            chatOpen ? "whatsapp-preview" : undefined
+          }
+        >
+          <SiteIcon name="whatsapp" />
+        </button>
+      </div>
     </main>
   );
 }
