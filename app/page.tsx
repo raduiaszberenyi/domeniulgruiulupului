@@ -7,6 +7,18 @@ import Link from "next/link";
 
 const roomImages = [1, 2, 3, 4];
 
+const contactInfo = {
+  phone: "0746099900",
+  phoneInternational: "+40746099900",
+  whatsapp: "40746099900",
+  emails: [
+    "domeniulgruiulupului@gmail.com",
+    "domeniulgruiulupului@yahoo.com",
+  ],
+  website: "https://domeniulgruiulupului.vercel.app",
+  mapLocation: "Bocicoiel, Maramureș, România",
+};
+
 type Language = "ro" | "en";
 type Dropdown = "gallery" | "attractions" | null;
 
@@ -53,13 +65,13 @@ const translations = {
     contactLocation: "Bocicoiel, Maramureș, România",
     phone: "Telefon",
     email: "E-mail",
+    website: "Site web",
     howToGet: "Cum ajungi",
     directions: "Indicații de orientare",
-    mapPreview: "Hartă ilustrativă",
+    mapPreview: "Google Maps – Bocicoiel",
+    mapNote: "Localizarea satului. Adresa exactă a pensiunii va fi adăugată ulterior.",
     comingSoon: "În curând",
     whatsappTitle: "Scrie-ne pe WhatsApp",
-    whatsappPending: "Numărul de WhatsApp va fi disponibil în curând.",
-    closeChat: "Închide fereastra",
     rights: "Toate drepturile rezervate.",
     backTop: "Înapoi sus",
     scrollDown: "Derulează în jos",
@@ -112,13 +124,13 @@ const translations = {
     contactLocation: "Bocicoiel, Maramureș, Romania",
     phone: "Phone",
     email: "Email",
+    website: "Website",
     howToGet: "How to get here",
     directions: "Get directions",
-    mapPreview: "Illustrative map",
+    mapPreview: "Google Maps – Bocicoiel",
+    mapNote: "Village location. The exact guesthouse address will be added later.",
     comingSoon: "Coming soon",
     whatsappTitle: "Chat with us on WhatsApp",
-    whatsappPending: "Our WhatsApp number will be available soon.",
-    closeChat: "Close window",
     rights: "All rights reserved.",
     backTop: "Back to top",
     scrollDown: "Scroll down",
@@ -144,8 +156,8 @@ type IconName =
   | "whatsapp"
   | "facebook"
   | "instagram"
-  | "arrow"
-  | "close";
+  | "tiktok"
+  | "arrow";
 
 function SiteIcon({
   name,
@@ -254,12 +266,16 @@ function SiteIcon({
         </>
       )}
 
-      {name === "arrow" && (
-        <path d="M5 19 19 5M8 5h11v11" />
+      {name === "tiktok" && (
+        <path
+          d="M14 3h3c.4 2.8 2 4.5 4 5v3c-2-.2-3.8-1-5-2.2V16a6 6 0 1 1-6-6h1v3h-1a3 3 0 1 0 3 3V3Z"
+          fill="currentColor"
+          stroke="none"
+        />
       )}
 
-      {name === "close" && (
-        <path d="m6 6 12 12M18 6 6 18" />
+      {name === "arrow" && (
+        <path d="M5 19 19 5M8 5h11v11" />
       )}
     </svg>
   );
@@ -267,17 +283,21 @@ function SiteIcon({
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+
   const [dropdown, setDropdown] =
     useState<Dropdown>(null);
+
   const [language, setLanguage] =
     useState<Language>("ro");
-  const [chatOpen, setChatOpen] = useState(false);
 
   const galleryRef = useRef<HTMLDivElement>(null);
   const attractionsRef = useRef<HTMLDivElement>(null);
-  const chatRef = useRef<HTMLDivElement>(null);
 
   const t = translations[language];
+
+  const mapQuery = encodeURIComponent(
+    contactInfo.mapLocation
+  );
 
   function changeLanguage(newLanguage: Language) {
     setLanguage(newLanguage);
@@ -325,17 +345,12 @@ export default function Home() {
       ) {
         setDropdown(null);
       }
-
-      if (!chatRef.current?.contains(target)) {
-        setChatOpen(false);
-      }
     }
 
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setDropdown(null);
         setMenuOpen(false);
-        setChatOpen(false);
       }
     }
 
@@ -874,9 +889,7 @@ export default function Home() {
           transform: none;
         }
 
-        /* ==========================
-           CONTACT - DESIGN NOU
-        ========================== */
+        /* CONTACT */
 
         #contact.contact-section {
           background: #18211c;
@@ -903,6 +916,7 @@ export default function Home() {
           width: 100%;
           max-width: 1200px;
           margin: 0 auto;
+
           display: grid;
 
           grid-template-columns:
@@ -1026,15 +1040,32 @@ export default function Home() {
           display: block;
         }
 
-        #contact .contact-placeholder {
-          display: block;
-          font-size: 12px;
-          line-height: 1.5;
-          color: #c1b6a2;
-          margin-top: 3px;
+        #contact .contact-detail > div {
+          min-width: 0;
         }
 
-        /* FACEBOOK SI INSTAGRAM */
+        #contact .contact-value {
+          display: block;
+          font-size: 12px;
+          line-height: 1.6;
+          color: #c1b6a2;
+          margin-top: 3px;
+          text-decoration: none;
+          overflow-wrap: anywhere;
+        }
+
+        #contact .contact-value:hover {
+          color: #FBE5BF;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
+        #contact .contact-value:focus-visible {
+          outline: 1px solid #FBE5BF;
+          outline-offset: 3px;
+        }
+
+        /* FACEBOOK - INSTAGRAM - TIKTOK */
 
         #contact .social-links {
           display: flex;
@@ -1061,7 +1092,9 @@ export default function Home() {
           height: 20px;
         }
 
-        /* HARTA PROVIZORIE */
+        /* ==========================
+           GOOGLE MAPS
+        ========================== */
 
         #contact .map-preview {
           width: 100%;
@@ -1071,10 +1104,11 @@ export default function Home() {
           background: #d5ddc8;
         }
 
-        #contact .map-preview svg {
+        #contact .map-preview iframe {
           display: block;
           width: 100%;
-          height: auto;
+          height: clamp(245px,23vw,300px);
+          border: 0;
         }
 
         #contact .map-caption {
@@ -1101,9 +1135,24 @@ export default function Home() {
           font-family: inherit;
           font-size: 13px;
 
-          cursor: default;
+          cursor: pointer;
           opacity: 1;
           border-radius: 0;
+          text-decoration: none;
+
+          transition:
+            background 0.25s ease,
+            color 0.25s ease;
+        }
+
+        #contact .directions-placeholder:hover {
+          background: #b69a6a;
+          color: #18211c;
+        }
+
+        #contact .directions-placeholder:focus-visible {
+          outline: 2px solid #FBE5BF;
+          outline-offset: 3px;
         }
 
         #contact .directions-placeholder svg {
@@ -1111,9 +1160,7 @@ export default function Home() {
           height: 15px;
         }
 
-        /* ==========================
-           WHATSAPP - BUTON FIX
-        ========================== */
+        /* WHATSAPP - CONTACT DIRECT */
 
         .whatsapp-widget {
           position: fixed;
@@ -1170,73 +1217,9 @@ export default function Home() {
           box-shadow: 0 9px 28px rgba(0,0,0,0.3);
         }
 
-        .whatsapp-floating:focus-visible,
-        .whatsapp-close:focus-visible {
+        .whatsapp-floating:focus-visible {
           outline: 2px solid #FBE5BF;
           outline-offset: 4px;
-        }
-
-        /* FEREASTRA WHATSAPP */
-
-        .whatsapp-panel {
-          width: min(310px,calc(100vw - 48px));
-          border: 1px solid rgba(182,154,106,0.6);
-          border-radius: 14px;
-
-          overflow: hidden;
-
-          background: #f8f5ef;
-          color: #18211c;
-
-          box-shadow: 0 12px 36px rgba(0,0,0,0.25);
-        }
-
-        .whatsapp-panel-head {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 15px;
-
-          background: #18211c;
-          color: #e7dfd0;
-          text-align: left;
-        }
-
-        .whatsapp-panel-head > svg {
-          width: 24px;
-          height: 24px;
-          flex-shrink: 0;
-          color: #25D366;
-        }
-
-        .whatsapp-panel-head strong {
-          font-size: 13px;
-          line-height: 1.5;
-          flex: 1;
-        }
-
-        .whatsapp-close {
-          display: grid;
-          place-items: center;
-
-          border: 0;
-          background: transparent;
-          color: #e7dfd0;
-
-          padding: 4px;
-          cursor: pointer;
-        }
-
-        .whatsapp-close svg {
-          width: 20px;
-          height: 20px;
-        }
-
-        .whatsapp-panel-body {
-          padding: 20px;
-          font-size: 14px;
-          line-height: 1.65;
-          text-align: left;
         }
 
         /* HEADER RESPONSIVE */
@@ -1983,9 +1966,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ==========================
-          CONTACT - DESIGN NOU
-      ========================== */}
+      {/* CONTACT */}
 
       <section className="contact-section" id="contact">
 
@@ -2073,7 +2054,7 @@ export default function Home() {
                 </span>
               </div>
 
-              {/* TELEFON */}
+              {/* TELEFON - APEL DIRECT */}
 
               <div className="contact-detail">
                 <SiteIcon name="phone" />
@@ -2083,13 +2064,16 @@ export default function Home() {
                     {t.phone}
                   </span>
 
-                  <span className="contact-placeholder">
-                    {t.comingSoon}
-                  </span>
+                  <a
+                    className="contact-value"
+                    href={`tel:${contactInfo.phoneInternational}`}
+                  >
+                    {contactInfo.phone}
+                  </a>
                 </div>
               </div>
 
-              {/* EMAIL */}
+              {/* EMAIL - GMAIL SI YAHOO */}
 
               <div className="contact-detail">
                 <SiteIcon name="mail" />
@@ -2099,32 +2083,50 @@ export default function Home() {
                     {t.email}
                   </span>
 
-                  <span className="contact-placeholder">
-                    {t.comingSoon}
-                  </span>
+                  {contactInfo.emails.map((email) => (
+                    <a
+                      key={email}
+                      className="contact-value"
+                      href={`mailto:${email}`}
+                    >
+                      {email}
+                    </a>
+                  ))}
                 </div>
               </div>
 
-              {/* WHATSAPP */}
+              {/* SITE WEB */}
 
               <div className="contact-detail">
-                <SiteIcon name="whatsapp" />
+                <SiteIcon name="globe" />
 
                 <div>
                   <span className="contact-detail-label">
-                    WhatsApp
+                    {t.website}
                   </span>
 
-                  <span className="contact-placeholder">
-                    {t.comingSoon}
-                  </span>
+                  <a
+                    className="contact-value"
+                    href={contactInfo.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {contactInfo.website.replace(
+                      /^https:\/\//,
+                      ""
+                    )}
+                  </a>
                 </div>
               </div>
+
             </div>
 
             {/* SOCIAL MEDIA */}
 
             <div className="social-links">
+
+              {/* FACEBOOK */}
+
               <button
                 type="button"
                 disabled
@@ -2135,6 +2137,8 @@ export default function Home() {
                 <SiteIcon name="facebook" />
               </button>
 
+              {/* INSTAGRAM */}
+
               <button
                 type="button"
                 disabled
@@ -2144,10 +2148,26 @@ export default function Home() {
               >
                 <SiteIcon name="instagram" />
               </button>
+
+              {/* TIKTOK */}
+
+              <button
+                type="button"
+                disabled
+                className="social-placeholder"
+                aria-label={`TikTok — ${t.comingSoon}`}
+                title={`TikTok — ${t.comingSoon}`}
+              >
+                <SiteIcon name="tiktok" />
+              </button>
+
             </div>
           </div>
 
-          {/* COLOANA DREAPTA - HARTA */}
+          {/* ==========================
+              COLOANA DREAPTA
+              GOOGLE MAPS - BOCICOEL
+          ========================== */}
 
           <div className="contact-map">
             <h3 className="footer-navigation-title">
@@ -2157,82 +2177,31 @@ export default function Home() {
             <div className="footer-navigation-line" />
 
             <div className="map-preview">
-              <svg
-                viewBox="0 0 360 245"
-                role="img"
-                aria-label={t.mapPreview}
-              >
-                <rect
-                  width="360"
-                  height="245"
-                  fill="#d5ddc8"
-                />
-
-                <path
-                  d="M0 35L62 0 126 36 105 93 0 120ZM245 0H360V122L288 105ZM0 198L85 150 142 245H0ZM238 185L360 135V245H269Z"
-                  fill="#aebf9f"
-                />
-
-                <path
-                  d="M-20 174Q92 82 182 139T380 65M148 -15Q205 70 182 139T210 260"
-                  stroke="#bca986"
-                  strokeWidth="15"
-                  fill="none"
-                />
-
-                <path
-                  d="M-20 174Q92 82 182 139T380 65M148 -15Q205 70 182 139T210 260"
-                  stroke="#f8f2e7"
-                  strokeWidth="12"
-                  fill="none"
-                />
-
-                <path
-                  d="M182 43C146 43 144 81 182 124C220 81 218 43 182 43Z"
-                  fill="#8b6941"
-                />
-
-                <circle
-                  cx="182"
-                  cy="68"
-                  r="11"
-                  fill="#fbe5bf"
-                />
-
-                <rect
-                  x="108"
-                  y="153"
-                  width="148"
-                  height="30"
-                  rx="4"
-                  fill="#faf7ec"
-                />
-
-                <text
-                  x="182"
-                  y="173"
-                  textAnchor="middle"
-                  fontSize="15"
-                  fill="#18211c"
-                >
-                  Bocicoiel
-                </text>
-              </svg>
+              <iframe
+                title={t.mapPreview}
+                src={`https://maps.google.com/maps?q=${mapQuery}&z=14&hl=${language}&output=embed`}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
 
             <p className="map-caption">
-              {t.mapPreview} · {t.comingSoon}
+              {t.mapNote}
             </p>
 
-            <button
-              type="button"
+            {/* INDICATII DE ORIENTARE */}
+
+            <a
               className="directions-placeholder"
-              disabled
+              href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <SiteIcon name="arrow" />
 
               {t.directions}
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -2249,60 +2218,21 @@ export default function Home() {
         </p>
       </footer>
 
-      {/* ==========================
-          WHATSAPP - BUTON PLUTITOR
-      ========================== */}
+      {/* WHATSAPP - CONTACT DIRECT */}
 
-      <div
-        className="whatsapp-widget"
-        ref={chatRef}
-      >
-        {chatOpen && (
-          <div
-            id="whatsapp-preview"
-            className="whatsapp-panel"
-            role="region"
-            aria-label={t.whatsappTitle}
-          >
-            <div className="whatsapp-panel-head">
-              <SiteIcon name="whatsapp" />
-
-              <strong>
-                {t.whatsappTitle}
-              </strong>
-
-              <button
-                type="button"
-                className="whatsapp-close"
-                onClick={() => setChatOpen(false)}
-                aria-label={t.closeChat}
-              >
-                <SiteIcon name="close" />
-              </button>
-            </div>
-
-            <div className="whatsapp-panel-body">
-              {t.whatsappPending}
-            </div>
-          </div>
-        )}
-
-        <button
-          type="button"
+      <div className="whatsapp-widget">
+        <a
           className="whatsapp-floating"
-          onClick={() =>
-            setChatOpen((open) => !open)
-          }
+          href={`https://wa.me/${contactInfo.whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={t.whatsappTitle}
           title={t.whatsappTitle}
-          aria-expanded={chatOpen}
-          aria-controls={
-            chatOpen ? "whatsapp-preview" : undefined
-          }
         >
           <SiteIcon name="whatsapp" />
-        </button>
+        </a>
       </div>
+
     </main>
   );
 }
