@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useRef } from "react";
@@ -11,10 +10,7 @@ const contactInfo = {
   phone: "0746099900",
   phoneInternational: "+40746099900",
   whatsapp: "40746099900",
-  emails: [
-    "domeniulgruiulupului@gmail.com",
-    "domeniulgruiulupului@yahoo.com",
-  ],
+  emails: ["rezervari@domeniulgruiulupului.ro"],
   website: "https://domeniulgruiulupului.vercel.app",
   mapLocation: "Bocicoiel, Maramureș, România",
 };
@@ -36,6 +32,7 @@ const translations = {
     attractionsLabel: "DESCOPERĂ MARAMUREȘUL",
     attractionsTitle: "Atracții turistice",
     offers: "Oferte",
+    shop: "Shop",
     contact: "Contact",
     book: "Rezervă",
     location: "MARAMUREȘ · ROMÂNIA",
@@ -69,7 +66,8 @@ const translations = {
     howToGet: "Cum ajungi",
     directions: "Indicații de orientare",
     mapPreview: "Google Maps – Bocicoiel",
-    mapNote: "Localizarea satului. Adresa exactă a pensiunii va fi adăugată ulterior.",
+    mapNote:
+      "Localizarea satului. Adresa exactă a pensiunii va fi adăugată ulterior.",
     comingSoon: "În curând",
     whatsappTitle: "Scrie-ne pe WhatsApp",
     rights: "Toate drepturile rezervate.",
@@ -95,6 +93,7 @@ const translations = {
     attractionsLabel: "DISCOVER MARAMUREȘ",
     attractionsTitle: "Tourist attractions",
     offers: "Offers",
+    shop: "Shop",
     contact: "Contact",
     book: "Book now",
     location: "MARAMUREȘ · ROMANIA",
@@ -128,7 +127,8 @@ const translations = {
     howToGet: "How to get here",
     directions: "Get directions",
     mapPreview: "Google Maps – Bocicoiel",
-    mapNote: "Village location. The exact guesthouse address will be added later.",
+    mapNote:
+      "Village location. The exact guesthouse address will be added later.",
     comingSoon: "Coming soon",
     whatsappTitle: "Chat with us on WhatsApp",
     rights: "All rights reserved.",
@@ -141,8 +141,6 @@ const translations = {
     language: "Select language",
   },
 };
-
-/* PICTOGRAME SITE */
 
 type IconName =
   | "bike"
@@ -176,7 +174,7 @@ function SiteIcon({
       >
         <path d="M16 3A13 13 0 0 0 4.7 22.4L3 29l6.8-1.8A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-4 .9 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Z" />
 
-        <path d="M11.3 9.5c-.5-.1-.9.1-1.2.5-1.4 1.5-1.2 3.5.2 5.9 1.8 3.1 4.6 5.2 8 6.1 2.1.5 4-.5 4.3-2 .1-.5.1-.7-.3-.9l-3.1-1.5c-.4-.2-.7-.2-1 .2l-1.1 1.3c-.2.2-.5.2-.9 0-2.1-1-3.8-2.6-4.8-4.7-.2-.3-.1-.6.1-.8l.9-1c.3-.3.3-.6.1-.9l-1.2-2.9Z" />
+        <path d="M11.3 9.5c-.5-.1-.9.1-1.2.5-1.4 1.5-1.2 3.5.2 5.9 1.8 3.1 4.6 5.2 8 6.1 2.1.5 4.3-2 .1-.5.1-.7-.3-.9l-3.1-1.5c-.4-.2-.7-.2-1 .2l-1.1 1.3c-.2.2-.5.2-.9 0-2.1-1-3.8-2.6-4.8-4.7-.2-.3-.3-.6.1-.9l-1.2-2.9Z" />
       </svg>
     );
   }
@@ -386,24 +384,17 @@ export default function Home() {
         .fixed-brand {
           position: fixed;
           top: 8px;
-          left: max(
-            24px,
-            calc((100% - 1320px) / 2 + 20px)
-          );
+          left: max(24px, calc((100% - 1320px) / 2 + 20px));
           z-index: 1000;
-
           display: flex;
           align-items: center;
           justify-content: center;
-
           width: 144px;
           height: 100px;
           padding: 6px;
-
           background: transparent;
           border: none;
           box-shadow: none;
-
           text-decoration: none;
           cursor: pointer;
         }
@@ -412,7 +403,6 @@ export default function Home() {
           width: 132px;
           height: 94px;
           object-fit: contain;
-
           background: transparent;
           border: none;
           box-shadow: none;
@@ -480,14 +470,11 @@ export default function Home() {
 
         #acasa .language-button {
           appearance: none;
-
           display: inline-flex;
           align-items: center;
           justify-content: center;
-
           min-height: 36px;
           padding: 4px 2px;
-
           border: none;
           background: transparent;
           box-shadow: none;
@@ -496,7 +483,6 @@ export default function Home() {
           font-size: 13px;
           font-weight: 400;
           letter-spacing: 0.6px;
-
           color: rgba(231,223,208,0.65);
           cursor: pointer;
 
@@ -582,7 +568,6 @@ export default function Home() {
           flex-direction: column;
           align-items: center;
           justify-content: center;
-
           width: min(1320px, calc(100% - 32px));
           padding: 90px 20px;
           text-align: center;
@@ -610,13 +595,10 @@ export default function Home() {
             0 6px 20px rgba(0,0,0,0.4);
         }
 
-        /* BUTON DESCOPERA EXPERIENTA */
-
         #acasa .discover-button {
           background: rgba(24,33,28,0.25);
           backdrop-filter: blur(5px);
           -webkit-backdrop-filter: blur(5px);
-
           border-width: 2px;
           border-radius: 0;
         }
@@ -650,14 +632,11 @@ export default function Home() {
             0 3px 6px rgba(0,0,0,0.12);
         }
 
-        /* CAMERE */
+        /* CAMERE - USI DE POVESTE */
 
-        @media (min-width: 769px) {
+        @media(min-width: 769px) {
           #camere .rooms-grid {
-            grid-template-columns: repeat(
-              4,
-              minmax(0,1fr)
-            );
+            grid-template-columns: repeat(4, minmax(0,1fr));
             gap: 24px;
           }
         }
@@ -685,11 +664,50 @@ export default function Home() {
           overflow: hidden;
         }
 
+        #camere .room-image.room-door {
+          position: relative;
+          width: 100%;
+          height: auto;
+          min-height: 0;
+          max-height: none;
+          aspect-ratio: 3 / 4;
+          overflow: hidden;
+        }
+
+        #camere .room-door-art {
+          position: absolute;
+          inset: 0;
+
+          background-image:
+            url("/images/camere/usi-camere.png");
+
+          background-size: 200% 200%;
+          background-repeat: no-repeat;
+
+          transition: transform 0.6s ease;
+        }
+
+        @media(hover: hover) {
+          #camere .room-card-link:hover .room-door-art {
+            transform: scale(1.035);
+          }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+          #camere .room-door-art {
+            transition: none;
+          }
+
+          #camere .room-card-link:hover .room-door-art {
+            transform: none;
+          }
+        }
+
         #camere .room-image img {
           transition: transform 0.6s ease;
         }
 
-        @media (hover: hover) {
+        @media(hover: hover) {
           #camere .room-card-link:hover .room-image img {
             transform: scale(1.05);
           }
@@ -716,11 +734,9 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           gap: 8px;
-
           padding: 0;
           border: 0;
           background: transparent;
-
           color: rgba(248,245,239,0.92);
           font-family: inherit;
           font-size: 15px;
@@ -752,10 +768,8 @@ export default function Home() {
           top: calc(100% + 20px);
           left: 50%;
           transform: translateX(-50%);
-
           width: 195px;
           padding: 8px;
-
           background: #202a24;
           border: 1px solid rgba(182,154,106,0.35);
           border-radius: 12px;
@@ -780,10 +794,8 @@ export default function Home() {
           display: flex;
           align-items: center;
           gap: 12px;
-
           padding: 14px 12px;
           border-radius: 6px;
-
           font-size: 14px;
           white-space: nowrap;
           text-align: left;
@@ -872,8 +884,6 @@ export default function Home() {
           margin: 0;
         }
 
-        /* OFERTE - DOAR IN MENIU */
-
         .navigation a[aria-disabled="true"],
         .footer-navigation-links a[aria-disabled="true"] {
           cursor: default;
@@ -916,7 +926,6 @@ export default function Home() {
           width: 100%;
           max-width: 1200px;
           margin: 0 auto;
-
           display: grid;
 
           grid-template-columns:
@@ -973,7 +982,6 @@ export default function Home() {
         #contact .footer-navigation-links a {
           position: relative;
           display: inline-block;
-
           color: rgba(231,223,208,0.85);
           font-size: 14px;
           font-weight: 400;
@@ -997,20 +1005,14 @@ export default function Home() {
           transition: width 0.25s ease;
         }
 
-        #contact .footer-navigation-links a:not(
-          [aria-disabled="true"]
-        ):hover {
+        #contact .footer-navigation-links a:not([aria-disabled="true"]):hover {
           color: #d4c4a6;
           transform: translateX(4px);
         }
 
-        #contact .footer-navigation-links a:not(
-          [aria-disabled="true"]
-        ):hover::after {
+        #contact .footer-navigation-links a:not([aria-disabled="true"]):hover::after {
           width: 100%;
         }
-
-        /* DATE DE CONTACT */
 
         #contact .contact-details {
           display: flex;
@@ -1065,8 +1067,6 @@ export default function Home() {
           outline-offset: 3px;
         }
 
-        /* FACEBOOK - INSTAGRAM - TIKTOK */
-
         #contact .social-links {
           display: flex;
           gap: 12px;
@@ -1076,13 +1076,10 @@ export default function Home() {
         #contact .social-placeholder {
           width: 42px;
           height: 42px;
-
           display: grid;
           place-items: center;
-
           border: 1px solid rgba(182,154,106,0.45);
           border-radius: 50%;
-
           color: #d4c4a6;
           background: transparent;
         }
@@ -1091,10 +1088,6 @@ export default function Home() {
           width: 20px;
           height: 20px;
         }
-
-        /* ==========================
-           GOOGLE MAPS
-        ========================== */
 
         #contact .map-preview {
           width: 100%;
@@ -1123,18 +1116,14 @@ export default function Home() {
           align-items: center;
           justify-content: center;
           gap: 9px;
-
           width: 100%;
           min-height: 44px;
           padding: 10px 12px;
-
           border: 1px solid #b69a6a;
           background: transparent;
           color: #e7dfd0;
-
           font-family: inherit;
           font-size: 13px;
-
           cursor: pointer;
           opacity: 1;
           border-radius: 0;
@@ -1160,22 +1149,13 @@ export default function Home() {
           height: 15px;
         }
 
-        /* WHATSAPP - CONTACT DIRECT */
+        /* WHATSAPP */
 
         .whatsapp-widget {
           position: fixed;
-
-          right: max(
-            24px,
-            env(safe-area-inset-right,0px)
-          );
-
-          bottom: calc(
-            24px + env(safe-area-inset-bottom,0px)
-          );
-
+          right: max(24px,env(safe-area-inset-right,0px));
+          bottom: calc(24px + env(safe-area-inset-bottom,0px));
           z-index: 1100;
-
           display: flex;
           flex-direction: column;
           align-items: flex-end;
@@ -1184,22 +1164,16 @@ export default function Home() {
 
         .whatsapp-floating {
           appearance: none;
-
           display: grid;
           place-items: center;
-
           width: 60px;
           height: 60px;
           padding: 0;
-
           border: 1px solid rgba(255,255,255,0.75);
           border-radius: 50%;
-
           background: #25D366;
           color: #103c24;
-
           box-shadow: 0 6px 24px rgba(0,0,0,0.25);
-
           cursor: pointer;
 
           transition:
@@ -1222,9 +1196,10 @@ export default function Home() {
           outline-offset: 4px;
         }
 
-        /* HEADER RESPONSIVE */
+        /* RESPONSIVE DESKTOP */
 
-        @media (min-width: 861px) {
+        @media(min-width: 861px) {
+
           #acasa .navigation {
             gap: clamp(12px,1.65vw,26px);
           }
@@ -1235,9 +1210,10 @@ export default function Home() {
           }
         }
 
-        @media (min-width: 861px) and (max-width: 1200px) {
+        @media(min-width: 861px) and (max-width: 1200px) {
+
           #acasa .navigation {
-            gap: 14px;
+            gap: 10px;
           }
 
           #acasa .navigation > a,
@@ -1248,7 +1224,8 @@ export default function Home() {
 
         /* TABLETA */
 
-        @media (max-width: 1024px) {
+        @media(max-width: 1024px) {
+
           .fixed-brand {
             left: 24px;
             width: 128px;
@@ -1295,9 +1272,8 @@ export default function Home() {
           }
         }
 
-        /* MENIU MOBIL */
+        @media(max-width: 860px) {
 
-        @media (max-width: 860px) {
           #acasa .topbar {
             display: grid;
             grid-template-columns: 1fr auto auto;
@@ -1341,7 +1317,9 @@ export default function Home() {
             padding: 15px 0;
             font-size: 15px;
             text-align: left;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+
+            border-bottom:
+              1px solid rgba(255,255,255,0.08);
           }
 
           .gallery-submenu,
@@ -1385,7 +1363,9 @@ export default function Home() {
             grid-column: 1 / -1;
             width: 100%;
             padding: 28px 0 0;
-            border-top: 1px solid rgba(182,154,106,0.2);
+
+            border-top:
+              1px solid rgba(182,154,106,0.2);
           }
 
           #contact .footer-navigation-links {
@@ -1407,7 +1387,8 @@ export default function Home() {
 
         /* TELEFON MOBIL */
 
-        @media (max-width: 768px) {
+        @media(max-width: 768px) {
+
           .fixed-brand {
             top: 4px;
             left: 16px;
@@ -1499,14 +1480,8 @@ export default function Home() {
           }
 
           .whatsapp-widget {
-            right: max(
-              16px,
-              env(safe-area-inset-right,0px)
-            );
-
-            bottom: calc(
-              16px + env(safe-area-inset-bottom,0px)
-            );
+            right: max(16px,env(safe-area-inset-right,0px));
+            bottom: calc(16px + env(safe-area-inset-bottom,0px));
           }
 
           .whatsapp-floating {
@@ -1524,7 +1499,8 @@ export default function Home() {
           }
         }
 
-        @media (max-width: 540px) {
+        @media(max-width: 540px) {
+
           #contact .contact-layout {
             grid-template-columns: 1fr;
             max-width: 400px;
@@ -1536,7 +1512,8 @@ export default function Home() {
           }
         }
 
-        @media (prefers-reduced-motion: reduce) {
+        @media(prefers-reduced-motion: reduce) {
+
           #acasa .language-button,
           .footer-navigation-links a,
           .footer-navigation-links a::after,
@@ -1558,7 +1535,7 @@ export default function Home() {
 
       `}</style>
 
-      {/* LOGO FIX - EFECT 3D */}
+      {/* LOGO FIX */}
 
       <a
         href="#acasa"
@@ -1580,7 +1557,7 @@ export default function Home() {
         />
       </a>
 
-      {/* HERO */}
+      {/* PAGINA PRINCIPALA */}
 
       <section className="hero" id="acasa">
         <div
@@ -1593,8 +1570,6 @@ export default function Home() {
             className="brand-placeholder"
             aria-hidden="true"
           />
-
-          {/* MENIU PRINCIPAL */}
 
           <nav
             id="navigation"
@@ -1609,7 +1584,7 @@ export default function Home() {
               {t.rooms}
             </a>
 
-            {/* DROPDOWN GALERIE */}
+            {/* GALERIE */}
 
             <div
               className="gallery-dropdown"
@@ -1640,7 +1615,6 @@ export default function Home() {
                   onClick={closeMenus}
                 >
                   <SiteIcon name="photo" />
-
                   {t.photoGallery}
                 </Link>
 
@@ -1649,13 +1623,12 @@ export default function Home() {
                   onClick={closeMenus}
                 >
                   <SiteIcon name="video" />
-
                   {t.videoGallery}
                 </Link>
               </div>
             </div>
 
-            {/* DROPDOWN ATRACTII */}
+            {/* ATRACTII */}
 
             <div
               className="gallery-dropdown"
@@ -1667,9 +1640,7 @@ export default function Home() {
                 onClick={() =>
                   toggleDropdown("attractions")
                 }
-                aria-expanded={
-                  dropdown === "attractions"
-                }
+                aria-expanded={dropdown === "attractions"}
                 aria-controls="attractions-submenu"
               >
                 {t.attractions}
@@ -1690,7 +1661,6 @@ export default function Home() {
                   onClick={closeMenus}
                 >
                   <SiteIcon name="bike" />
-
                   {t.bike}
                 </a>
 
@@ -1699,7 +1669,6 @@ export default function Home() {
                   onClick={closeMenus}
                 >
                   <SiteIcon name="hiking" />
-
                   {t.hiking}
                 </a>
 
@@ -1708,34 +1677,37 @@ export default function Home() {
                   onClick={closeMenus}
                 >
                   <SiteIcon name="pin" />
-
                   {t.nearby}
                 </a>
               </div>
             </div>
 
-            {/* OFERTE */}
-
             <a role="link" aria-disabled="true">
               {t.offers}
             </a>
 
-            {/* CONTACT */}
+            <a
+              role="link"
+              aria-disabled="true"
+              title={t.comingSoon}
+            >
+              {t.shop}
+            </a>
 
             <a href="#contact" onClick={closeMenus}>
               {t.contact}
             </a>
 
-            <a
-              href="#contact"
+            <Link
+              href={`/rezerva?lang=${language}`}
               className="mobile-booking"
               onClick={closeMenus}
             >
               {t.book}
-            </a>
+            </Link>
           </nav>
 
-          {/* SELECTOR EN / RO */}
+          {/* LIMBA SI REZERVA */}
 
           <div className="header-actions">
             <div
@@ -1778,16 +1750,16 @@ export default function Home() {
               </button>
             </div>
 
-            <a
-              href="#contact"
+            <Link
+              href={`/rezerva?lang=${language}`}
               className="booking-button"
               onClick={closeMenus}
             >
               {t.book}
-            </a>
+            </Link>
           </div>
 
-          {/* MENIU TELEFON */}
+          {/* MENIU MOBIL */}
 
           <button
             type="button"
@@ -1808,7 +1780,7 @@ export default function Home() {
           </button>
         </header>
 
-        {/* TITLU PRINCIPAL */}
+        {/* HERO */}
 
         <div className="hero-shell">
           <div className="hero-text hero-text-top">
@@ -1858,7 +1830,10 @@ export default function Home() {
 
       {/* DESPRE DOMENIU */}
 
-      <section className="intro-section" id="despre">
+      <section
+        className="intro-section"
+        id="despre"
+      >
         <span className="section-label">
           {t.introLabel}
         </span>
@@ -1882,9 +1857,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CAMERE */}
+      {/* CAMERE - CELE PATRU USI */}
 
-      <section className="preview-section" id="camere">
+      <section
+        className="preview-section"
+        id="camere"
+      >
         <span className="section-label">
           {t.roomsLabel}
         </span>
@@ -1894,6 +1872,7 @@ export default function Home() {
         <h2>{t.roomsTitle}</h2>
 
         <div className="rooms-grid">
+
           {roomImages.map((number) => (
             <article
               className="room-card"
@@ -1904,13 +1883,24 @@ export default function Home() {
                 className="room-card-link"
                 aria-label={`${t.room} ${number}`}
               >
-                <div className="room-image">
-                  <Image
-                    src={`/images/camere/camera (${number}).webp`}
-                    alt={`${t.room} ${number} - Domeniul Gruiu Lupului`}
-                    fill
-                    sizes="(max-width: 768px) 85vw, 25vw"
+                <div className="room-image room-door">
+
+                  <div
+                    className="room-door-art"
+                    aria-hidden="true"
+                    style={{
+                      backgroundPosition: `${
+                        number % 2 === 0
+                          ? "100%"
+                          : "0%"
+                      } ${
+                        number > 2
+                          ? "100%"
+                          : "0%"
+                      }`,
+                    }}
                   />
+
                 </div>
 
                 <h3 className="room-name">
@@ -1919,10 +1909,11 @@ export default function Home() {
               </Link>
             </article>
           ))}
+
         </div>
       </section>
 
-      {/* ATRACTII */}
+      {/* ATRACTII TURISTICE */}
 
       <section
         className="intro-section"
@@ -1937,12 +1928,12 @@ export default function Home() {
         <h2>{t.attractionsTitle}</h2>
 
         <div className="attractions-grid">
+
           <article
             className="attraction-category"
             id="bike"
           >
             <SiteIcon name="bike" />
-
             <h3>{t.bike}</h3>
           </article>
 
@@ -1951,7 +1942,6 @@ export default function Home() {
             id="drumetii"
           >
             <SiteIcon name="hiking" />
-
             <h3>{t.hiking}</h3>
           </article>
 
@@ -1960,18 +1950,18 @@ export default function Home() {
             id="atractii-apropiate"
           >
             <SiteIcon name="pin" />
-
             <h3>{t.nearby}</h3>
           </article>
+
         </div>
       </section>
 
       {/* CONTACT */}
 
-      <section className="contact-section" id="contact">
-
-        {/* TITLU CONTACT */}
-
+      <section
+        className="contact-section"
+        id="contact"
+      >
         <div className="contact-heading">
           <span className="section-label">
             {t.welcome}
@@ -1986,7 +1976,7 @@ export default function Home() {
 
         <div className="contact-layout">
 
-          {/* COLOANA STANGA - NAVIGARE */}
+          {/* FOOTER - NAVIGATIE */}
 
           <nav
             className="footer-navigation"
@@ -1999,13 +1989,9 @@ export default function Home() {
             <div className="footer-navigation-line" />
 
             <div className="footer-navigation-links">
-              <a href="#despre">
-                {t.about}
-              </a>
+              <a href="#despre">{t.about}</a>
 
-              <a href="#camere">
-                {t.rooms}
-              </a>
+              <a href="#camere">{t.rooms}</a>
 
               <Link href="/galerie-foto">
                 {t.photoGallery}
@@ -2023,17 +2009,25 @@ export default function Home() {
                 {t.offers}
               </a>
 
+              <a
+                role="link"
+                aria-disabled="true"
+                title={t.comingSoon}
+              >
+                {t.shop}
+              </a>
+
               <a href="#contact">
                 {t.contact}
               </a>
 
-              <a href="#contact">
+              <Link href={`/rezerva?lang=${language}`}>
                 {t.book}
-              </a>
+              </Link>
             </div>
           </nav>
 
-          {/* COLOANA CENTRALA - CONTACT */}
+          {/* DATE CONTACT */}
 
           <div className="contact-main">
             <h3 className="footer-navigation-title">
@@ -2044,8 +2038,6 @@ export default function Home() {
 
             <div className="contact-details">
 
-              {/* LOCATIE */}
-
               <div className="contact-detail">
                 <SiteIcon name="pin" />
 
@@ -2053,8 +2045,6 @@ export default function Home() {
                   {t.contactLocation}
                 </span>
               </div>
-
-              {/* TELEFON - APEL DIRECT */}
 
               <div className="contact-detail">
                 <SiteIcon name="phone" />
@@ -2072,8 +2062,6 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-
-              {/* EMAIL - GMAIL SI YAHOO */}
 
               <div className="contact-detail">
                 <SiteIcon name="mail" />
@@ -2094,8 +2082,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-
-              {/* SITE WEB */}
 
               <div className="contact-detail">
                 <SiteIcon name="globe" />
@@ -2118,14 +2104,11 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-
             </div>
 
             {/* SOCIAL MEDIA */}
 
             <div className="social-links">
-
-              {/* FACEBOOK */}
 
               <button
                 type="button"
@@ -2137,8 +2120,6 @@ export default function Home() {
                 <SiteIcon name="facebook" />
               </button>
 
-              {/* INSTAGRAM */}
-
               <button
                 type="button"
                 disabled
@@ -2148,8 +2129,6 @@ export default function Home() {
               >
                 <SiteIcon name="instagram" />
               </button>
-
-              {/* TIKTOK */}
 
               <button
                 type="button"
@@ -2164,10 +2143,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* ==========================
-              COLOANA DREAPTA
-              GOOGLE MAPS - BOCICOEL
-          ========================== */}
+          {/* GOOGLE MAPS */}
 
           <div className="contact-map">
             <h3 className="footer-navigation-title">
@@ -2190,8 +2166,6 @@ export default function Home() {
               {t.mapNote}
             </p>
 
-            {/* INDICATII DE ORIENTARE */}
-
             <a
               className="directions-placeholder"
               href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`}
@@ -2203,6 +2177,7 @@ export default function Home() {
               {t.directions}
             </a>
           </div>
+
         </div>
       </section>
 
@@ -2218,7 +2193,7 @@ export default function Home() {
         </p>
       </footer>
 
-      {/* WHATSAPP - CONTACT DIRECT */}
+      {/* WHATSAPP FIX */}
 
       <div className="whatsapp-widget">
         <a
@@ -2232,7 +2207,6 @@ export default function Home() {
           <SiteIcon name="whatsapp" />
         </a>
       </div>
-
     </main>
   );
 }
