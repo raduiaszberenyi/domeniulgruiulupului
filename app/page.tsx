@@ -1883,25 +1883,24 @@ export default function Home() {
                 className="room-card-link"
                 aria-label={`${t.room} ${number}`}
               >
-                <div className="room-image room-door">
-
-                  <div
-                    className="room-door-art"
-                    aria-hidden="true"
-                    style={{
-                      backgroundPosition: `${
-                        number % 2 === 0
-                          ? "100%"
-                          : "0%"
-                      } ${
-                        number > 2
-                          ? "100%"
-                          : "0%"
-                      }`,
-                    }}
-                  />
-
-                </div>
+                <div
+  className="room-image"
+  style={{
+    position: "relative",
+    width: "100%",
+    height: "auto",
+    aspectRatio: "3/4",
+    overflow: "hidden"
+  }}
+>
+  <Image
+    src={`/images/camere/camera (${number}).webp`}
+    alt={`${t.room} ${number}`}
+    fill
+    sizes="(max-width: 768px) 85vw, 25vw"
+    style={{ objectFit: "cover" }}
+  />
+</div>
 
                 <h3 className="room-name">
                   {t.room} {number}

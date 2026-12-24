@@ -6,12 +6,11 @@ import Link from "next/link";
 
 const DAY = 86400000;
 
-const ROOMS = [
-  { id: 1, capacity: 2, price: 350 },
-  { id: 2, capacity: 2, price: 350 },
-  { id: 3, capacity: 2, price: 350 },
-  { id: 4, capacity: 2, price: 350 },
-];
+const ROOMS = [1, 2, 3, 4].map((id) => ({
+  id,
+  capacity: 2,
+  price: 350,
+}));
 
 const ESTATE_PRICE = 1250;
 
@@ -20,12 +19,14 @@ const MAX_GUESTS = ROOMS.reduce(
   0
 );
 
+type Language = "ro" | "en";
+
 function completeRooms(ids: number[], guests: number) {
   const selected = [...ids];
 
-  let capacity = ROOMS.filter((r) =>
-    selected.includes(r.id)
-  ).reduce((sum, r) => sum + r.capacity, 0);
+  let capacity = ROOMS.filter((room) =>
+    selected.includes(room.id)
+  ).reduce((sum, room) => sum + room.capacity, 0);
 
   for (const room of ROOMS) {
     if (capacity >= guests) break;
@@ -45,13 +46,14 @@ const dayNumber = (y: number, m: number, d: number) =>
 const dateOf = (n: number) => new Date(n * DAY);
 
 const money = (n: number, lang: string) =>
-  new Intl.NumberFormat(lang === "ro" ? "ro-RO" : "en-GB", {
-    style: "currency",
-    currency: "RON",
-    maximumFractionDigits: 0,
-  }).format(n);
-
-type Language = "ro" | "en";
+  new Intl.NumberFormat(
+    lang === "ro" ? "ro-RO" : "en-GB",
+    {
+      style: "currency",
+      currency: "RON",
+      maximumFractionDigits: 0,
+    }
+  ).format(n);
 
 const copy = {
   ro: {
@@ -82,7 +84,6 @@ const copy = {
     summary: "Sejurul tău",
     price: "Tarif pe noapte",
     total: "Total estimat",
-
     guarantee: "Garanție",
     guaranteeInfo: "Informații despre garanție",
 
@@ -91,7 +92,7 @@ const copy = {
 
     choose: "Alege perioada și cazarea",
     capacity: "Selectează suficiente camere pentru toți oaspeții.",
-    review: "Rezervă (simulare)",
+    review: "Continuă rezervarea",
     dateRequired: "Alege perioada de cazare",
     seats: "Locuri selectate",
     addRooms: "Adaugă camerele necesare",
@@ -134,7 +135,6 @@ const copy = {
     summary: "Your stay",
     price: "Nightly rate",
     total: "Estimated total",
-
     guarantee: "Security deposit",
     guaranteeInfo: "Security deposit information",
 
@@ -143,7 +143,7 @@ const copy = {
 
     choose: "Choose dates and accommodation",
     capacity: "Select enough rooms for all guests.",
-    review: "Book (demo)",
+    review: "Continue booking",
     dateRequired: "Select your stay dates",
     seats: "Selected beds",
     addRooms: "Add the required rooms",
@@ -161,6 +161,7 @@ const copy = {
 
 export default function BookingPage() {
   const [language, setLanguage] = useState<Language>("ro");
+
   const [today, setToday] = useState<number | null>(null);
   const [offset, setOffset] = useState(0);
 
@@ -174,6 +175,7 @@ export default function BookingPage() {
     useState<"rooms" | "estate">("rooms");
 
   const [rooms, setRooms] = useState<number[]>([1]);
+
   const [reviewed, setReviewed] = useState(false);
 
   const [showGuarantee, setShowGuarantee] = useState(false);
@@ -185,6 +187,77 @@ export default function BookingPage() {
   const locale = language === "ro" ? "ro-RO" : "en-GB";
 
   useEffect(() => {
+    const restoreParams = new URLSearchParams(window.location.search);
+
+    if (restoreParams.get("restore") === "1") {
+      const a = Number(restoreParams.get("start"));
+      const b = Number(restoreParams.get("end"));
+      const adultCount = Number(restoreParams.get("adults"));
+      const childCount = Number(restoreParams.get("children"));
+      const restoredMode = restoreParams.get("mode");
+
+      const restoredRooms = [...new Set(
+        (restoreParams.get("rooms") || "")
+          .split(",")
+          .filter(Boolean)
+          .map(Number)
+      )];
+
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Bucharest",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric"
+      }).formatToParts(new Date());
+
+      const part = (key: string) =>
+        Number(parts.find(p => p.type === key)?.value);
+
+      const currentDay = Date.UTC(
+        part("year"),
+        part("month") - 1,
+        part("day")
+      ) / DAY;
+
+      if (
+        [a, b, adultCount, childCount].every(Number.isSafeInteger) &&
+        a >= currentDay &&
+        b > a &&
+        b - a <= 365 &&
+        b <= currentDay + 430 &&
+        adultCount >= 1 &&
+        childCount >= 0 &&
+        adultCount + childCount <= MAX_GUESTS &&
+        (restoredMode === "rooms" || restoredMode === "estate") &&
+        restoredRooms.every(id => [1, 2, 3, 4].includes(id)) &&
+        (restoredMode === "estate" || restoredRooms.length * 2 >= adultCount + childCount) &&
+        ![currentDay + 8, currentDay + 9, currentDay + 21].some(n => n >= a && n < b)
+      ) {
+        setStart(a);
+        setEnd(b);
+        setAdults(adultCount);
+        setChildren(childCount);
+        setMode(restoredMode);
+        setRooms(restoredRooms);
+
+        const firstMonth = new Date(a * DAY);
+        const currentMonth = new Date(currentDay * DAY);
+
+        setOffset(Math.max(0, Math.min(12,
+          (firstMonth.getUTCFullYear() - currentMonth.getUTCFullYear()) * 12 +
+          firstMonth.getUTCMonth() - currentMonth.getUTCMonth()
+        )));
+      }
+    }
+
+    const requestedRoom = Number(
+      new URLSearchParams(window.location.search).get("room")
+    );
+
+    if (ROOMS.some((room) => room.id === requestedRoom)) {
+      setRooms([requestedRoom]);
+    }
+
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "Europe/Bucharest",
       year: "numeric",
@@ -196,12 +269,16 @@ export default function BookingPage() {
       Number(parts.find((p) => p.type === key)?.value);
 
     setToday(
-      dayNumber(get("year"), get("month") - 1, get("day"))
+      dayNumber(
+        get("year"),
+        get("month") - 1,
+        get("day")
+      )
     );
 
-    if (
-      new URLSearchParams(window.location.search).get("lang") === "en"
-    ) {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get("lang") === "en") {
       setLanguage("en");
     }
   }, []);
@@ -224,7 +301,9 @@ export default function BookingPage() {
     setReviewed(false);
 
     if (start !== null && end === null && n > start) {
-      if (validRange(start, n)) setEnd(n);
+      if (validRange(start, n)) {
+        setEnd(n);
+      }
     } else if (!blocked(n)) {
       setStart(n);
       setEnd(null);
@@ -232,14 +311,14 @@ export default function BookingPage() {
   }
 
   function dateLabel(n: number | null) {
-    return n === null
-      ? t.select
-      : dateOf(n).toLocaleDateString(locale, {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-          timeZone: "UTC",
-        });
+    if (n === null) return t.select;
+
+    return dateOf(n).toLocaleDateString(locale, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
   }
 
   function calendar(extra: number) {
@@ -293,7 +372,9 @@ export default function BookingPage() {
 
             const disabled =
               n < today ||
-              (pickingEnd ? !validRange(start!, n) : blocked(n));
+              (pickingEnd
+                ? !validRange(start!, n)
+                : blocked(n));
 
             const edge = n === start || n === end;
 
@@ -314,7 +395,8 @@ export default function BookingPage() {
                 className={`bk-day
                   ${blocked(n) ? "bk-busy" : ""}
                   ${inside ? "bk-inside" : ""}
-                  ${edge ? "bk-edge" : ""}`}
+                  ${edge ? "bk-edge" : ""}
+                `}
               >
                 {i + 1}
               </button>
@@ -333,10 +415,9 @@ export default function BookingPage() {
   const capacity =
     mode === "estate"
       ? MAX_GUESTS
-      : ROOMS.filter((r) => rooms.includes(r.id)).reduce(
-          (sum, r) => sum + r.capacity,
-          0
-        );
+      : ROOMS.filter((r) =>
+          rooms.includes(r.id)
+        ).reduce((sum, r) => sum + r.capacity, 0);
 
   const suggested = completeRooms(rooms, guests);
 
@@ -344,17 +425,14 @@ export default function BookingPage() {
     mode === "rooms" ? suggested.length - rooms.length : 0;
 
   const needsRooms =
-    mode === "rooms" &&
-    capacity < guests &&
-    missing > 0;
+    mode === "rooms" && capacity < guests && missing > 0;
 
   const rate =
     mode === "estate"
       ? ESTATE_PRICE
-      : ROOMS.filter((r) => rooms.includes(r.id)).reduce(
-          (sum, r) => sum + r.price,
-          0
-        );
+      : ROOMS.filter((r) =>
+          rooms.includes(r.id)
+        ).reduce((sum, r) => sum + r.price, 0);
 
   const ready =
     nights > 0 &&
@@ -366,15 +444,27 @@ export default function BookingPage() {
       setRooms(suggested);
       setReviewed(false);
     } else if (ready) {
-      setReviewed(true);
-    }
+  const checkout = new URLSearchParams({
+    lang: language,
+    start: String(start),
+    end: String(end),
+    adults: String(adults),
+    children: String(children),
+    mode,
+    rooms: rooms.join(","),
+  });
+
+  window.location.assign(
+    "/rezerva/finalizare?" + checkout.toString()
+  );
+}
   }
 
   return (
     <main className="bk-page" lang={language}>
       <style>{`
-
-        .bk-page, .bk-page * {
+        .bk-page,
+        .bk-page * {
           box-sizing: border-box;
         }
 
@@ -465,7 +555,7 @@ export default function BookingPage() {
           font-weight: bold;
         }
 
-        /* STRUCTURA */
+        /* STRUCTURA PAGINII */
 
         .bk-shell {
           max-width: 1160px;
@@ -502,7 +592,8 @@ export default function BookingPage() {
         .bk-layout {
           display: grid;
           grid-template-columns:
-            minmax(0, 1.8fr) minmax(0, 1fr);
+            minmax(0, 1.8fr)
+            minmax(0, 1fr);
           gap: 24px;
           align-items: start;
         }
@@ -577,8 +668,7 @@ export default function BookingPage() {
 
         .bk-calendar {
           display: grid;
-          grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: 18px;
         }
 
@@ -591,8 +681,7 @@ export default function BookingPage() {
 
         .bk-days {
           display: grid;
-          grid-template-columns:
-            repeat(7, minmax(0, 1fr));
+          grid-template-columns: repeat(7, minmax(0, 1fr));
           gap: 2px;
           text-align: center;
         }
@@ -815,7 +904,7 @@ export default function BookingPage() {
           margin: 5px 0 12px;
         }
 
-        /* SUMAR REZERVARE */
+        /* REZUMATUL REZERVARII */
 
         .bk-summary {
           position: sticky;
@@ -862,16 +951,6 @@ export default function BookingPage() {
           font-size: 19px;
         }
 
-        .bk-capacity {
-          padding: 10px 12px;
-          border: 1px solid #d8c6a5;
-          background: #f1ece2;
-          border-radius: 6px;
-          margin: 12px 0;
-          font-size: 13px;
-          color: #65553e;
-        }
-
         /* GARANTIE */
 
         .bk-guarantee {
@@ -896,9 +975,8 @@ export default function BookingPage() {
           border-color: #92754a;
         }
 
-        /* ICONITA I ROSIE */
-
         .bk-page .bk-info {
+          padding: 0;
           position: absolute;
           top: 8px;
           right: 9px;
@@ -906,7 +984,6 @@ export default function BookingPage() {
           place-items: center;
           width: 22px;
           height: 22px;
-          padding: 0;
           border: 1px solid #b4232d;
           background: #b4232d;
           border-radius: 50%;
@@ -949,6 +1026,16 @@ export default function BookingPage() {
 
         .bk-cta:not(:disabled):hover {
           background: #2d3e31;
+        }
+
+        .bk-capacity {
+          padding: 10px 12px;
+          border: 1px solid #d8c6a5;
+          background: #f1ece2;
+          border-radius: 6px;
+          margin: 12px 0;
+          font-size: 13px;
+          color: #65553e;
         }
 
         .bk-cta:disabled {
@@ -1070,11 +1157,15 @@ export default function BookingPage() {
             font-size: 24px;
           }
         }
-
       `}</style>
 
+      {/* HEADER */}
+
       <header className="bk-header">
-        <Link href="/" aria-label="Domeniul Gruiu Lupului">
+        <Link
+          href="/"
+          aria-label="Domeniul Gruiu Lupului"
+        >
           <Image
             src="/logo/logo.png"
             alt="Domeniul Gruiu Lupului"
@@ -1086,7 +1177,9 @@ export default function BookingPage() {
         </Link>
 
         <div className="bk-links">
-          <Link href="/">← {t.back}</Link>
+          <Link href="/">
+            ← {t.back}
+          </Link>
 
           <div className="bk-lang">
             <button
@@ -1096,7 +1189,9 @@ export default function BookingPage() {
             >
               RO
             </button>
+
             <span>/</span>
+
             <button
               type="button"
               onClick={() => setLanguage("en")}
@@ -1120,6 +1215,9 @@ export default function BookingPage() {
         </div>
 
         <div className="bk-layout">
+
+          {/* COLOANA STANGA */}
+
           <div>
 
             {/* CALENDAR */}
@@ -1129,12 +1227,16 @@ export default function BookingPage() {
 
               <div className="bk-date-fields">
                 <div>
-                  <span className="bk-label">{t.arrival}</span>
+                  <span className="bk-label">
+                    {t.arrival}
+                  </span>
                   <strong>{dateLabel(start)}</strong>
                 </div>
 
                 <div>
-                  <span className="bk-label">{t.departure}</span>
+                  <span className="bk-label">
+                    {t.departure}
+                  </span>
                   <strong>{dateLabel(end)}</strong>
                 </div>
               </div>
@@ -1144,7 +1246,9 @@ export default function BookingPage() {
                   type="button"
                   aria-label={t.prev}
                   disabled={offset === 0}
-                  onClick={() => setOffset((v) => v - 1)}
+                  onClick={() =>
+                    setOffset((v) => v - 1)
+                  }
                 >
                   ‹
                 </button>
@@ -1153,7 +1257,9 @@ export default function BookingPage() {
                   type="button"
                   aria-label={t.next}
                   disabled={offset >= 12}
-                  onClick={() => setOffset((v) => v + 1)}
+                  onClick={() =>
+                    setOffset((v) => v + 1)
+                  }
                 >
                   ›
                 </button>
@@ -1194,11 +1300,13 @@ export default function BookingPage() {
               </div>
 
               {start !== null && end === null && (
-                <p className="bk-hint">{t.chooseEnd}</p>
+                <p className="bk-hint">
+                  {t.chooseEnd}
+                </p>
               )}
             </section>
 
-            {/* OASPETI */}
+            {/* NUMAR PERSOANE */}
 
             <section className="bk-card">
               <h2>{t.guests}</h2>
@@ -1217,7 +1325,10 @@ export default function BookingPage() {
                   set: setChildren,
                 },
               ].map((g) => (
-                <div className="bk-guest-row" key={g.label}>
+                <div
+                  className="bk-guest-row"
+                  key={g.label}
+                >
                   <strong>{g.label}</strong>
 
                   <div className="bk-count">
@@ -1238,7 +1349,9 @@ export default function BookingPage() {
                     <button
                       type="button"
                       aria-label={`+ ${g.label}`}
-                      disabled={guests >= MAX_GUESTS}
+                      disabled={
+                        adults + children >= MAX_GUESTS
+                      }
                       onClick={() => {
                         g.set(g.value + 1);
                         setReviewed(false);
@@ -1251,7 +1364,7 @@ export default function BookingPage() {
               ))}
             </section>
 
-            {/* CAMERE SI DOMENIU */}
+            {/* ALEGERE CAZARE */}
 
             <section className="bk-card">
               <h2>{t.accommodation}</h2>
@@ -1306,14 +1419,18 @@ export default function BookingPage() {
                       />
 
                       <span className="bk-room-info">
-                        <strong>{t.room} {r.id}</strong>
+                        <strong>
+                          {t.room} {r.id}
+                        </strong>
 
                         <small>
                           {r.capacity} {t.person}
                         </small>
 
                         <b>
-                          {money(r.price, language)} / {t.night}
+                          {money(r.price, language)}
+                          {" / "}
+                          {t.night}
                         </b>
 
                         <span className="bk-room-action">
@@ -1340,7 +1457,9 @@ export default function BookingPage() {
                     <p>{t.exclusive}</p>
 
                     <strong>
-                      {money(ESTATE_PRICE, language)} / {t.night}
+                      {money(ESTATE_PRICE, language)}
+                      {" / "}
+                      {t.night}
                     </strong>
                   </div>
                 </div>
@@ -1348,7 +1467,7 @@ export default function BookingPage() {
             </section>
           </div>
 
-          {/* SUMARUL SEJURULUI */}
+          {/* COLOANA DREAPTA */}
 
           <aside className="bk-card bk-summary">
             <h2>{t.summary}</h2>
@@ -1374,7 +1493,7 @@ export default function BookingPage() {
             <div className="bk-line">
               <span>{t.guests}</span>
               <strong>
-                {guests} {t.person}
+                {adults + children} {t.person}
               </strong>
             </div>
 
@@ -1396,13 +1515,20 @@ export default function BookingPage() {
 
             <div className="bk-line">
               <span>{t.seats}</span>
-              <strong>{capacity} / {guests}</strong>
+              <strong>
+                {capacity} / {guests}
+              </strong>
             </div>
 
             {needsRooms && (
               <div className="bk-capacity" role="status">
-                {t.capacity} ({missing}{" "}
-                {missing === 1 ? t.extraRoom : t.extraRooms})
+                {t.capacity}
+                {" ("}
+                {missing}{" "}
+                {missing === 1
+                  ? t.extraRoom
+                  : t.extraRooms}
+                {")"}
               </div>
             )}
 
@@ -1415,7 +1541,8 @@ export default function BookingPage() {
 
             <div className="bk-line">
               <span>
-                {nights} {nights === 1 ? t.night : t.nights}
+                {nights}{" "}
+                {nights === 1 ? t.night : t.nights}
               </span>
 
               <strong>
@@ -1423,11 +1550,13 @@ export default function BookingPage() {
               </strong>
             </div>
 
-            {/* GARANTIE CU HOVER SI CLICK */}
+            {/* GARANTIE */}
 
             <div
               className="bk-guarantee"
-              onPointerLeave={() => setHoverGuarantee(false)}
+              onPointerLeave={() =>
+                setHoverGuarantee(false)
+              }
               onKeyDown={(event) => {
                 if (event.key === "Escape") {
                   setShowGuarantee(false);
@@ -1473,9 +1602,9 @@ export default function BookingPage() {
               </div>
             </div>
 
-            {/* TOTAL ESTIMAT */}
-
             <div className="bk-rule" />
+
+            {/* TOTAL */}
 
             <div className="bk-line bk-total">
               <span>{t.total}</span>
@@ -1487,7 +1616,10 @@ export default function BookingPage() {
             <button
               type="button"
               className="bk-cta"
-              disabled={nights === 0 || (!ready && !needsRooms)}
+              disabled={
+                nights === 0 ||
+                (!ready && !needsRooms)
+              }
               onClick={bookingAction}
             >
               {nights === 0
@@ -1505,7 +1637,6 @@ export default function BookingPage() {
               </p>
             )}
           </aside>
-
         </div>
 
         <footer className="bk-footer">

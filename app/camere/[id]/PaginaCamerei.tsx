@@ -189,13 +189,11 @@ export default function PaginaCamerei({
           </Link>
 
           <Link
-            href="/#contact"
-            className="cg-primary"
-          >
-            {en
-              ? "Contact for booking"
-              : "Contact pentru rezervare"}
-          </Link>
+  href={`/rezerva?lang=${language}&room=${roomId}`}
+  className="cg-primary"
+>
+  {en ? "Book this room" : "Rezervă camera"}
+</Link>
         </div>
       </section>
 
