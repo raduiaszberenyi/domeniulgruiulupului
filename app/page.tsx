@@ -12,7 +12,7 @@ const contactInfo = {
   whatsapp: "40746099900",
   emails: ["rezervari@domeniulgruiulupului.ro"],
   website: "https://domeniulgruiulupului.vercel.app",
-  mapLocation: "Bocicoiel, Maramureș, România",
+  mapLocation: "Bocicoel, Maramureș, România",
 };
 
 type Language = "ro" | "en";
@@ -44,7 +44,7 @@ const translations = {
     paragraphs: [
       "În Maramureș există încă locuri unde timpul are infinită răbdare. Și unde găsești liniște. Un anume tip de liniște — liniștea naturală a dealurilor, presărată cu tril de păsări și foșnet de frunze, în seri care se prelungesc mult după ora obișnuită de culcare.",
 
-      "Domeniul Gruiul Lupului se află în Bocicoiel, în Maramureșul Istoric, într-un colț de lume în care nimeni nu se grăbește nicăieri. Nu promitem că veți auzi lupi noaptea — deși, dacă se întâmplă, ar fi probabil cel mai autentic sunet de fundal posibil.",
+      "Domeniul Gruiul Lupului se află în Bocicoel, în Maramureșul Istoric, într-un colț de lume în care nimeni nu se grăbește nicăieri. Nu promitem că veți auzi lupi noaptea — deși, dacă se întâmplă, ar fi probabil cel mai autentic sunet de fundal posibil.",
 
       "În inima domeniului se află o casă cu o poveste de peste o sută de ani. Am ales să o restaurăm cu grijă și respect pentru ceea ce a fost odinioară, cu ajutorul meșterilor populari din zonă, oameni care cunosc rostul lemnului și duc mai departe meșteșugurile moștenite din generație în generație. Nu ne-am dorit să îi ștergem urmele timpului, ci să le păstrăm farmecul, aducând firesc alături de ele confortul zilelor noastre. Pentru că unele lucruri devin mai frumoase tocmai prin anii pe care îi poartă.",
 
@@ -59,13 +59,13 @@ const translations = {
     explore: "Explorează",
     welcome: "TE AȘTEPTĂM",
     country: "Maramureș, România",
-    contactLocation: "Bocicoiel, Maramureș, România",
+    contactLocation: "Bocicoel, Maramureș, România",
     phone: "Telefon",
     email: "E-mail",
     website: "Site web",
     howToGet: "Cum ajungi",
     directions: "Indicații de orientare",
-    mapPreview: "Google Maps – Bocicoiel",
+    mapPreview: "Google Maps – Bocicoel",
     mapNote:
       "Localizarea satului. Adresa exactă a pensiunii va fi adăugată ulterior.",
     comingSoon: "În curând",
@@ -105,7 +105,7 @@ const translations = {
     paragraphs: [
       "In Maramureș, there are still places where time has infinite patience. Places where you can find peace. A particular kind of peace — the natural tranquillity of the hills, accompanied by birdsong and rustling leaves, on evenings that linger long beyond your usual bedtime.",
 
-      "Domeniul Gruiul Lupului is nestled in Bocicoiel, in historic Maramureș, in a corner of the world where nobody is in a hurry. We cannot promise that you will hear wolves at night — although, if you do, it might just be the most authentic soundtrack imaginable.",
+      "Domeniul Gruiul Lupului is nestled in Bocicoel, in historic Maramureș, in a corner of the world where nobody is in a hurry. We cannot promise that you will hear wolves at night — although, if you do, it might just be the most authentic soundtrack imaginable.",
 
       "At the heart of the estate stands a house with a story spanning more than a hundred years. We chose to restore it with care and respect for its past, with the help of local craftsmen who understand the nature of wood and carry forward traditions passed down through generations. Rather than erase the traces of time, we wanted to preserve their charm while naturally introducing the comforts of modern life. Because some things become more beautiful with the passing of time.",
 
@@ -120,13 +120,13 @@ const translations = {
     explore: "Explore",
     welcome: "WE LOOK FORWARD TO WELCOMING YOU",
     country: "Maramureș, Romania",
-    contactLocation: "Bocicoiel, Maramureș, Romania",
+    contactLocation: "Bocicoel, Maramureș, Romania",
     phone: "Phone",
     email: "Email",
     website: "Website",
     howToGet: "How to get here",
     directions: "Get directions",
-    mapPreview: "Google Maps – Bocicoiel",
+    mapPreview: "Google Maps – Bocicoel",
     mapNote:
       "Village location. The exact guesthouse address will be added later.",
     comingSoon: "Coming soon",

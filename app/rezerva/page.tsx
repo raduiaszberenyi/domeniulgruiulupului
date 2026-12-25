@@ -59,7 +59,7 @@ const copy = {
   ro: {
     back: "Înapoi la site",
     title: "Rezervă-ți sejurul",
-    location: "Bocicoiel · Maramureș",
+    location: "Bocicoel · Maramureș",
     demo: "Versiune demonstrativă. Tarifele, capacitățile și disponibilitatea sunt exemple, nu oferte reale.",
     dates: "Alege perioada",
     arrival: "Check-in",
@@ -110,7 +110,7 @@ const copy = {
   en: {
     back: "Back to website",
     title: "Book your stay",
-    location: "Bocicoiel · Maramureș",
+    location: "Bocicoel · Maramureș",
     demo: "Demo version. Prices, capacities and availability are illustrative, not actual offers.",
     dates: "Choose your dates",
     arrival: "Check-in",
@@ -1640,7 +1640,7 @@ export default function BookingPage() {
         </div>
 
         <footer className="bk-footer">
-          Domeniul Gruiu Lupului · Bocicoiel, Maramureș
+          Domeniul Gruiu Lupului · Bocicoel, Maramureș
         </footer>
       </div>
     </main>

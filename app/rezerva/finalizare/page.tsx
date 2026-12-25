@@ -601,7 +601,7 @@ export default function CheckoutPage() {
       </div>
 
       <footer className="cf-footer">
-        Domeniul Gruiu Lupului · Bocicoiel, Maramureș
+        Domeniul Gruiu Lupului · Bocicoel, Maramureș
       </footer>
 
       <style>{`
